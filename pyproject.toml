@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plumaplot"
+dynamic = ["version"]
+description = "150 bird-inspired sequential color palettes for Matplotlib"
+authors = [{name = "Federico Rubiano"}]
+maintainers = [{name = "Yeehaw Advisory LLC"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "matplotlib>=3.7"]
+license = "MIT AND CC-BY-4.0 AND CC-BY-3.0"
+license-files = ["LICENSE", "NOTICE.md"]
+keywords = ["matplotlib", "colormaps", "visualization", "birds"]
+readme = {text = "PlumaPlot provides 150 bird-inspired palettes for scientific plots. Use pp.cmap('FP080', n=7) for seven ordered colors or pp.cmap('FP080') for a continuous gradient. Created by Federico Rubiano. Published by Yeehaw Advisory LLC. License details and name credits are in NOTICE.md.", content-type = "text/plain"}
+
+[project.urls]
+Repository = "https://github.com/yeehawadvisory/plumaplot"
+Benchmarks = "https://github.com/yeehawadvisory/plumaplot/tree/main/benchmarks"
+
+[tool.setuptools]
+packages = ["plumaplot"]
+
+[tool.setuptools.dynamic]
+version = {attr = "plumaplot.__version__"}
+
+[tool.setuptools.package-data]
+plumaplot = ["colors.json", "names.json", "balanced.json", "catalog.json"]

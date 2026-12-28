@@ -1,0 +1,10 @@
+{
+  "approved_palettes_sha256": "17133d15f27643c4aaa5f3bd7a06dd6c72b5f437d48210547aeccf1312d3ec43",
+  "birds": 150,
+  "sha256": {
+    "_names.py": "1eb21e4c93d67ceaf0daad785caec23e3ab5a7adb784e83678e03162e3f5c91b",
+    "names.json": "3ffc952794c9cbfccb732e884db7f32ab45c1a73756a48ac4536f16b1ceff20a",
+    "colors.json": "a30b7dafbd32e2927e2f3bac25ace7e28af7e104a36601b2293c8fb9e2b72334",
+    "balanced.json": "972cf31b08deacaf7f4f92c3ecbe142fe0303e91b9581866ab61a2fc82bc9007"
+  }
+}
