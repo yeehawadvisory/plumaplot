@@ -6,9 +6,10 @@
   <meta name="description" content="Explore 150 Matplotlib palettes inspired by birds of the Americas. Search by English, Spanish or scientific name and copy seven hex colors or Python code.">
   <meta name="theme-color" content="#fbfaf6">
   <title>PlumaPlot · Bird palettes for Matplotlib</title>
+  <link rel="preconnect" href="https://yeehawadvisory.com">
   <link rel="icon" type="image/svg+xml" href="feather.svg">
-  <link rel="stylesheet" href="explorer.css">
-  <script src="explorer.js" defer></script>
+  <link rel="stylesheet" href="explorer.css?v=2">
+  <script src="explorer.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -38,41 +39,36 @@
   <main id="explorer" hidden>
     <section class="chooser" aria-labelledby="title">
       <h1 id="title">Choose a palette by color</h1>
-      <p id="help">Pick a spoke or use the arrows to browse <span id="total"></span> birds.</p>
+      <p id="help">
+        <span id="browsing">
+          <span class="mouse">Hover to preview. Click a spoke to pin it.</span>
+          <span class="touch">Drag to explore. Tap a spoke to pin it.</span>
+        </span>
+        <span id="locked" hidden>
+          <span class="mouse">Pinned. Click it again or press Esc.</span>
+          <span class="touch">Pinned. Tap the same spoke to unpin.</span>
+        </span>
+      </p>
       <div class="wheel-wrap">
         <svg id="wheel" viewBox="-330 -330 660 660" role="slider" tabindex="0" aria-valuemin="1"
-          aria-label="Palette on the color wheel" aria-describedby="help">
+          aria-label="Palette on the color wheel" aria-describedby="help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Space Escape Home End">
           <g id="spokes"></g>
           <g id="marker" aria-hidden="true"></g>
         </svg>
-        <div class="hub">
-          <span id="code"></span>
-          <div>
-            <button id="prev" aria-label="Previous palette" title="Previous palette">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
-            </button>
-            <button id="next" aria-label="Next palette" title="Next palette">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg>
-            </button>
-          </div>
+        <div id="illustration">
+          <div id="portrait"></div>
+          <span id="missing" hidden>Illustration unavailable</span>
         </div>
       </div>
     </section>
     <section class="plate" aria-labelledby="bird">
-      <div class="identity">
-        <a id="illustration" href="https://yeehawadvisory.com/plumaplot/">
-          <img id="art" alt="" referrerpolicy="no-referrer">
-          <span id="missing" hidden>View in Pluma ↗</span>
-        </a>
-        <div class="description">
-          <h2 id="bird" aria-live="polite" aria-atomic="true"></h2>
-          <p id="spanish" lang="es"></p>
-          <p><i id="scientific"></i></p>
-          <a id="guide" href="https://yeehawadvisory.com/plumaplot/">View in Pluma ↗</a>
-        </div>
+      <div class="description">
+        <h2 id="bird"></h2>
+        <p><span id="spanish" lang="es"></span> <i id="scientific"></i></p>
+        <a id="guide" href="https://yeehawadvisory.com/plumaplot/">View in Pluma ↗</a>
       </div>
       <div class="label-row">
-        <h3>Seven colors</h3>
+        <h3>Seven colors <span id="code"></span></h3>
         <button class="copy" id="copy-colors">Copy all</button>
       </div>
       <div id="swatches" role="group" aria-label="Copy a hex color"></div>

@@ -27,7 +27,7 @@ const sources = {
 };
 
 let birds, byNumber, selected = -1;
-let announcing, drag, imageTimer;
+let announcing, drag, pinned = false;
 const exact = new Map();
 
 function element(tag, text) {
@@ -111,19 +111,89 @@ function drawWheel() {
     const spoke = document.createElementNS("http://www.w3.org/2000/svg", "g");
     spoke.dataset.id = bird.id;
     bird.colors.forEach((color, k) => {
-      const inner = 102 + 27 * k;
-      shape(spoke, band(start, end, inner, inner + 26.55), color);
+      const inner = 182 + 16 * k;
+      shape(spoke, band(start, end, inner, inner + 15.6), color);
     });
-    shape(spoke, band(start, end, 295, 306), bird.colors[bird.rim]);
+    shape(spoke, band(start, end, 298, 309), bird.colors[bird.rim]);
     spokes.append(spoke);
   });
   const marker = byId("marker");
-  const outline = band(-step / 2, step / 2, 100, 308);
+  const outline = band(-step / 2, step / 2, 180, 311);
   shape(marker, outline, "none", "#fff", 6);
   shape(marker, outline, "none", "#14273a", 2.75);
-  shape(marker, "M0 -310 L-10 -325 H10Z", "#14273a");
+  shape(marker, "M0 -313 L-10 -328 H10Z", "#14273a");
   wheel.setAttribute("aria-valuemax", birds.length);
-  byId("total").textContent = birds.length;
+}
+
+// Share the finished artwork with Pluma. Decode nearby birds before the pointer gets there.
+const illustrations = new Map();
+const portrait = byId("portrait");
+const marker = byId("marker");
+const modulo = i => (i + birds.length) % birds.length;
+let loading = 0;
+let warming = false;
+let linkTimer;
+
+function showIllustration(bird, image) {
+  if (bird !== birds[selected]) return;
+  const ready = image.complete && image.naturalWidth > 0;
+  byId("missing").hidden = ready || !image.complete;
+  if (!ready) {
+    portrait.replaceChildren();
+    return;
+  }
+  if (!image.style.width) {
+    // Keep even a diagonal beak and tail inside the circular opening.
+    const w = image.naturalWidth, h = image.naturalHeight;
+    const fit = 95 * Math.max(w, h) / Math.hypot(w, h);
+    image.style.width = image.style.height = fit.toFixed(2) + "%";
+  }
+  if (portrait.firstChild !== image) portrait.replaceChildren(image);
+}
+
+function illustration(bird, priority) {
+  const cached = illustrations.get(bird.id);
+  if (cached) {
+    if (priority === "high" && !cached.complete) cached.fetchPriority = priority;
+    return cached;
+  }
+  const image = new Image();
+  image.id = "art";
+  image.dataset.bird = bird.id;
+  image.alt = bird.names[1];
+  image.referrerPolicy = "no-referrer";
+  image.fetchPriority = priority;
+  illustrations.set(bird.id, image);
+  loading++;
+  image.onload = image.onerror = () => {
+    loading--;
+    if (!image.naturalWidth) illustrations.delete(bird.id);
+    showIllustration(bird, image);
+    if (image.naturalWidth && image.decode) image.decode().catch(() => {});
+    warmIllustrations();
+  };
+  image.src = pluma + "assets/" + bird.id.slice(2) + "-art.webp";
+  return image;
+}
+
+const queued = new Set();
+function warmIllustrations() {
+  if (!warming || document.hidden || illustrations.size === birds.length) return;
+  for (let step = 1; loading < 6 && step <= Math.ceil(birds.length / 2); step++) {
+    for (const index of [modulo(selected + step), modulo(selected - step)]) {
+      const bird = birds[index];
+      if (queued.has(bird.id) || illustrations.has(bird.id)) continue;
+      queued.add(bird.id);
+      illustration(bird, "low");
+      if (loading >= 6) return;
+    }
+  }
+}
+
+function beginWarming() {
+  if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType)) return;
+  warming = true;
+  warmIllustrations();
 }
 
 function updateBird(bird) {
@@ -133,79 +203,85 @@ function updateBird(bird) {
   byId("spanish").textContent = spanish;
   byId("scientific").textContent = bird.species;
   byId("argument").textContent = '"' + bird.id + '"';
-  byId("guide").href = byId("illustration").href = pluma + "#" + bird.id;
-  byId("illustration").setAttribute("aria-label", "View " + english + " in Pluma");
-  document.title = english + " · " + bird.id + " · PlumaPlot";
+  byId("guide").href = pluma + "#" + bird.id;
   credit(bird.id);
-  const img = byId("art");
-  img.hidden = true;
-  byId("missing").hidden = true;
-  clearTimeout(imageTimer);
-  // Load only the bird the reader settles on while dragging.
-  imageTimer = setTimeout(() => {
-    const src = pluma + "assets/" + bird.id.slice(2) + "-art.webp";
-    img.alt = english;
-    img.onload = () => {
-      if (birds[selected] === bird && img.src === src) img.hidden = false;
-    };
-    img.onerror = () => {
-      if (birds[selected] === bird && img.src === src) byId("missing").hidden = false;
-    };
-    img.src = src;
-  }, drag !== undefined ? 100 : 0);
+  showIllustration(bird, illustration(bird, "high"));
 }
 
+const chips = Array.from({length: 7}, (_, index) => {
+  const chip = element("button");
+  chip.className = "chip";
+  chip.append(element("span"), document.createTextNode(""));
+  chip.onclick = () => {
+    const hex = birds[selected].colors[index];
+    copy(hex, "Copied " + hex);
+  };
+  byId("swatches").append(chip);
+  return chip;
+});
+
 function select(index) {
-  const i = (index + birds.length) % birds.length;
+  const i = modulo(index);
   if (i === selected) return;
   selected = i;
   const bird = birds[i];
-  const rotation = 360 * (i + 0.5) / birds.length;
-  byId("marker").setAttribute("transform", "rotate(" + rotation + ")");
+  marker.setAttribute("transform", "rotate(" + 360 * (i + 0.5) / birds.length + ")");
   wheel.setAttribute("aria-valuenow", i + 1);
   wheel.setAttribute("aria-valuetext", bird.id + ", " + bird.names[1] + ", " + bird.names[0]);
   updateBird(bird);
-  const chips = bird.colors.map(hex => {
-    const button = element("button");
-    button.className = "chip";
-    button.setAttribute("aria-label", "Copy " + hex);
-    button.title = "Copy " + hex;
-    const sample = element("span");
-    sample.style.backgroundColor = hex;
-    button.append(sample, hex);
-    button.addEventListener("click", () => copy(hex, "Copied " + hex));
-    return button;
+  bird.colors.forEach((hex, k) => {
+    const chip = chips[k];
+    chip.setAttribute("aria-label", "Copy " + hex);
+    chip.title = "Copy " + hex;
+    chip.firstChild.style.backgroundColor = hex;
+    chip.lastChild.nodeValue = hex;
   });
-  byId("swatches").replaceChildren(...chips);
-  if (drag === undefined) remember();
+  // Drawing is immediate. Coalesce address-bar changes during a sweep.
+  clearTimeout(linkTimer);
+  linkTimer = setTimeout(remember, 240);
 }
 
 function remember() {
-  const hash = "#" + birds[selected].id;
+  clearTimeout(linkTimer);
+  const bird = birds[selected];
+  const hash = "#" + bird.id;
+  document.title = bird.names[1] + " · " + bird.id + " · PlumaPlot";
   if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+function setPinned(value) {
+  pinned = value;
+  wheel.toggleAttribute("data-pinned", value);
+  byId("locked").hidden = !value;
+  byId("browsing").hidden = value;
+  remember();
 }
 
 function fromLink() {
   const hash = location.hash.slice(1).toUpperCase();
   const index = birds.findIndex(b => b.id === hash);
   select(index >= 0 ? index : birds.findIndex(b => b.id === "FP076"));
+  setPinned(false);
   if (hash && index < 0) announce("Unknown ID. Showing " + birds[selected].id);
-  remember();
 }
 
-function pointToSpoke(event) {
+function spokeAt(event) {
   const rect = wheel.getBoundingClientRect();
   const x = event.clientX - rect.left - rect.width / 2;
   const y = event.clientY - rect.top - rect.height / 2;
-  if (Math.hypot(x, y) < rect.width * 0.147) return;
+  const radius = Math.hypot(x, y) * 660 / rect.width;
+  if (radius < 181 || radius > 314) return -1;
   const turn = Math.atan2(x, -y) / (2 * Math.PI);
-  select(Math.floor(turn * birds.length));
+  return modulo(Math.floor(turn * birds.length));
 }
 
 function bindWheel() {
-  byId("prev").onclick = () => select(selected - 1);
-  byId("next").onclick = () => select(selected + 1);
   wheel.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (!e.repeat) setPinned(!pinned);
+      return;
+    }
     const destination = {
       ArrowLeft: selected - 1, ArrowDown: selected - 1,
       ArrowRight: selected + 1, ArrowUp: selected + 1,
@@ -214,26 +290,55 @@ function bindWheel() {
     if (destination === undefined) return;
     e.preventDefault();
     select(destination);
+    remember();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && pinned && e.target !== query && !byId("manual").open) setPinned(false);
   });
   wheel.addEventListener("pointerdown", e => {
     if (e.button !== 0 || !e.isPrimary) return;
+    const index = spokeAt(e);
+    if (index < 0) return;
     wheel.focus({preventScroll: true});
-    drag = e.pointerId;
-    wheel.setPointerCapture(drag);
-    pointToSpoke(e);
+    drag = {id: e.pointerId, original: selected, unpin: pinned && index === selected};
+    wheel.setPointerCapture(e.pointerId);
+    select(index);
   });
   wheel.addEventListener("pointermove", e => {
-    if (e.pointerId === drag) pointToSpoke(e);
+    if (!e.isPrimary || (drag && drag.id !== e.pointerId)) return;
+    if (!drag && (pinned || e.pointerType === "touch" || e.buttons)) return;
+    const index = spokeAt(e);
+    if (index < 0) return;
+    if (drag && index !== drag.original) drag.unpin = false;
+    select(index);
+  });
+  wheel.addEventListener("pointerup", e => {
+    if (drag?.id !== e.pointerId) return;
+    const index = spokeAt(e);
+    if (index >= 0) select(index);
+    setPinned(!drag.unpin || selected !== drag.original);
+    drag = undefined;
   });
   wheel.addEventListener("lostpointercapture", e => {
-    if (e.pointerId !== drag) return;
+    if (drag?.id !== e.pointerId) return;
+    select(drag.original);
     drag = undefined;
     remember();
   });
+  wheel.addEventListener("pointerleave", () => {
+    if (!drag) remember();
+  });
+  wheel.addEventListener("pointerenter", e => {
+    if (e.pointerType !== "touch") beginWarming();
+  });
+  document.addEventListener("visibilitychange", warmIllustrations);
   window.addEventListener("hashchange", fromLink);
   byId("copy-colors").onclick = () => copy(birds[selected].colors.join(", "), "Copied seven colors");
   byId("copy-code").onclick = () => copy(document.querySelector("pre code").textContent, "Copied Python code");
-  byId("share").onclick = () => copy(location.href, "Copied link to " + birds[selected].id);
+  byId("share").onclick = () => {
+    remember();
+    copy(location.href, "Copied link to " + birds[selected].id);
+  };
   byId("close").onclick = () => byId("manual").close();
 }
 
@@ -295,6 +400,7 @@ function choose(bird) {
   byId("clear").hidden = true;
   closeMenu();
   select(bird.position);
+  setPinned(true);
   query.blur();
   wheel.focus({preventScroll: true});
 }
@@ -377,6 +483,7 @@ async function start() {
   bindWheel();
   bindSearch();
   fromLink();
+  if (matchMedia("(any-hover: hover)").matches) beginWarming();
   byId("loading").hidden = true;
   byId("explorer").hidden = false;
 }
