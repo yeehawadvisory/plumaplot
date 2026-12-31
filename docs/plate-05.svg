@@ -47,11 +47,11 @@
 <circle cx="954" cy="1" r="13" fill="#903343" stroke="#455960" stroke-width="1"/></g>
 <g transform="translate(0 302)"><text x="22" y="7" fill="#436269" font-family="monospace" font-size="17">FP066</text><text x="96" y="-1" fill="#122e33" font-size="18" font-weight="600">Scarlet Macaw</text><text x="96" y="18" font-size="15" font-style="italic" fill="#455960">Ara macao</text>
 <rect x="491" y="-14" width="60" height="31" fill="#081E4D"/>
-<rect x="551" y="-14" width="60" height="31" fill="#10459E"/>
-<rect x="611" y="-14" width="60" height="31" fill="#8B5475"/>
+<rect x="551" y="-14" width="60" height="31" fill="#244D8A"/>
+<rect x="611" y="-14" width="60" height="31" fill="#865462"/>
 <rect x="671" y="-14" width="60" height="31" fill="#ED392D"/>
-<rect x="731" y="-14" width="60" height="31" fill="#FF872D"/>
-<rect x="791" y="-14" width="60" height="31" fill="#FFB33A"/>
+<rect x="731" y="-14" width="60" height="31" fill="#FA7519"/>
+<rect x="791" y="-14" width="60" height="31" fill="#F9AD4E"/>
 <rect x="851" y="-14" width="60" height="31" fill="#FFDD47"/>
 <circle cx="954" cy="1" r="13" fill="#798B45" stroke="#455960" stroke-width="1"/></g>
 <g transform="translate(0 354)"><text x="22" y="7" fill="#436269" font-family="monospace" font-size="17">FP067</text><text x="96" y="-1" fill="#122e33" font-size="18" font-weight="600">Turquoise-browed Motmot</text><text x="96" y="18" font-size="15" font-style="italic" fill="#455960">Eumomota superciliosa</text>

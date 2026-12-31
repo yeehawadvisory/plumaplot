@@ -1,30 +1,19 @@
 """Inspect the same color maps used by Matplotlib plots."""
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Optional
+from io import BytesIO
+from typing import Optional
 
-if TYPE_CHECKING:
-    from matplotlib.figure import Figure
-
-
-def preview(bird: str, n: Optional[int] = 7, *, reverse: bool = False) -> Figure:
-    """Return one palette and its separate accent as a Matplotlib figure.
-
-    Use 5, 7 or 33 bands, or n=None for the continuous gradient.
-    Display the returned figure in a notebook or call its savefig method.
-    """
-    return _render((bird,), n, reverse)
+from matplotlib.figure import Figure
 
 
-def compare(*birds: str, n: Optional[int] = 7, reverse: bool = False) -> Figure:
-    """Return two or more palettes in input order on a shared visual scale.
+class _PaletteFigure(Figure):
+    """Supply a notebook image even before an inline backend is active."""
 
-    For example, compare("scarlet_macaw", "FP076", n=None) compares gradients.
-    The accent stays separate and unchanged when you reverse the scale.
-    """
-    if len(birds) < 2:
-        raise ValueError("Pass at least two birds to compare() or use preview() for one.")
-    return _render(birds, n, reverse)
+    def _repr_png_(self) -> bytes:
+        with BytesIO() as image:
+            self.savefig(image, format="png")
+            return image.getvalue()
 
 
 def _render(birds: tuple[str, ...], n: Optional[int], reverse: bool) -> Figure:
@@ -34,10 +23,9 @@ def _render(birds: tuple[str, ...], n: Optional[int], reverse: bool) -> Figure:
     maps = [cmap(row["id"], n, reverse=reverse) for row in records]
 
     from matplotlib.colors import to_hex
-    from matplotlib.figure import Figure
     from matplotlib.patches import Rectangle
 
-    fig = Figure(figsize=(8, 1.35 * len(records)))
+    fig = _PaletteFigure(figsize=(8, 1.35 * len(records)))
     axes = fig.subplots(len(records), 1, squeeze=False)[:, 0]
     fig.subplots_adjust(left=0.03, right=0.97, bottom=0, top=1, hspace=0)
     for ax, row, cm in zip(axes, records, maps):

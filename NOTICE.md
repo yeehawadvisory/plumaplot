@@ -18,6 +18,10 @@ Suggested credit for the palette collection
 
 PlumaPlot selects 150 species, matches labels across lists and adds regional variants, plotting keys, FP identifiers and color scales. Common names vary by region. The sources retain their respective licenses.
 
+## Example data
+
+The California least tern estimates come from the California Department of Fish and Wildlife, published by the U.S. Fish and Wildlife Service in 2025. The ERCOT demand summary uses the U.S. Energy Information Administration’s 2024 Form EIA-930 data. The [data notes](examples/data/SOURCES.md) link to the originals and describe the calculations. The palette license applies to the colors. The source agencies retain any rights in the underlying data.
+
 ## Comparisons
 
 [Benchmark methods and references](benchmarks/README.md) describe the visual models. Viridis, Inferno and Cividis are read from Matplotlib at runtime. The numerical results are simulations. No source organization endorses PlumaPlot.

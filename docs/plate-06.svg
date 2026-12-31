@@ -38,11 +38,11 @@
 <circle cx="954" cy="1" r="13" fill="#4453C9" stroke="#455960" stroke-width="1"/></g>
 <g transform="translate(0 250)"><text x="22" y="7" fill="#436269" font-family="monospace" font-size="17">FP080</text><text x="96" y="-1" fill="#122e33" font-size="18" font-weight="600">Green Hermit</text><text x="96" y="18" font-size="15" font-style="italic" fill="#455960">Phaethornis guy</text>
 <rect x="491" y="-14" width="60" height="31" fill="#0B0705"/>
-<rect x="551" y="-14" width="60" height="31" fill="#2B2E26"/>
-<rect x="611" y="-14" width="60" height="31" fill="#4B574A"/>
-<rect x="671" y="-14" width="60" height="31" fill="#5A7976"/>
-<rect x="731" y="-14" width="60" height="31" fill="#69A0B2"/>
-<rect x="791" y="-14" width="60" height="31" fill="#92D8E6"/>
+<rect x="551" y="-14" width="60" height="31" fill="#2B322E"/>
+<rect x="611" y="-14" width="60" height="31" fill="#505945"/>
+<rect x="671" y="-14" width="60" height="31" fill="#637F7C"/>
+<rect x="731" y="-14" width="60" height="31" fill="#69A9BC"/>
+<rect x="791" y="-14" width="60" height="31" fill="#9CDAEF"/>
 <rect x="851" y="-14" width="60" height="31" fill="#FAFFFF"/>
 <circle cx="954" cy="1" r="13" fill="#A44536" stroke="#455960" stroke-width="1"/></g>
 <g transform="translate(0 302)"><text x="22" y="7" fill="#436269" font-family="monospace" font-size="17">FP081</text><text x="96" y="-1" fill="#122e33" font-size="18" font-weight="600">Buff-tailed Coronet</text><text x="96" y="18" font-size="15" font-style="italic" fill="#455960">Boissonneaua flavescens</text>

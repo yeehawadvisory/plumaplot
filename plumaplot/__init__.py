@@ -9,13 +9,13 @@ from ._names import (
     AmbiguousNameError, Bird, _KEYS, _load, catalog, describe as _describe,
     list_palettes, lookup as _lookup, names, search,
 )
-from ._preview import compare, preview
 from ._recommend import recommend
 
 if TYPE_CHECKING:
     from matplotlib.colors import Colormap, ListedColormap
+    from matplotlib.figure import Figure
 
-__version__ = "0.6.0"
+__version__ = "1.0.0"
 __all__ = ("AmbiguousNameError", "available", "list_palettes", "catalog", "search",
            "info", "names", "palette", "accent", "cmap", "balanced", "preview",
            "compare", "recommend")
@@ -88,3 +88,27 @@ def balanced(bird: str, *, reverse: bool = False) -> ListedColormap:
     rgb = _tables()[key]
     return ListedColormap([tuple(row) for row in (reversed(rgb) if reverse else rgb)],
                           name=_label(key, "_balanced", reverse))
+
+
+def preview(bird: str, n: Optional[int] = 7, *, reverse: bool = False) -> Figure:
+    """Return one palette and its separate accent as a Matplotlib figure.
+
+    Use 5, 7 or 33 bands, or n=None for the continuous gradient.
+    Display the figure in a notebook or call its savefig method in a script.
+    """
+    from ._preview import _render
+
+    return _render((bird,), n, reverse)
+
+
+def compare(*birds: str, n: Optional[int] = 7, reverse: bool = False) -> Figure:
+    """Return two or more palettes in input order on a shared visual scale.
+
+    For example, compare("scarlet_macaw", "FP076", n=None) compares gradients.
+    The accent stays separate and unchanged when you reverse the scale.
+    """
+    if len(birds) < 2:
+        raise ValueError("Pass at least two birds to compare() or use preview() for one.")
+    from ._preview import _render
+
+    return _render(birds, n, reverse)
