@@ -102,6 +102,7 @@ function band(start, end, inner, outer) {
     "L" + point(end, inner) + "A" + inner + " " + inner + " 0 0 0 " + point(start, inner) + "Z";
 }
 
+const labels = byId("labels");
 const wheelSize = wheel.viewBox.baseVal.width;
 const centerRadius = 135;
 const firstBand = centerRadius + 2;
@@ -123,12 +124,23 @@ function drawWheel() {
     });
     shape(spoke, band(start, end, 298, 309), bird.colors[bird.rim]);
     spokes.append(spoke);
+
+    // Read each ID from the left, including on the far side of the wheel.
+    const degrees = 360 * (i + 0.5) / birds.length;
+    const label = document.createElementNS(wheel.namespaceURI, "text");
+    label.textContent = bird.id;
+    label.setAttribute("transform",
+      "rotate(" + degrees + ") translate(0 -335) rotate(" + (degrees > 180 ? 90 : -90) + ")");
+    label.setAttribute("y", "4.25");
+    label.setAttribute("textLength", "34");
+    label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    labels.append(label);
   });
   const marker = byId("marker");
   const outline = band(-step / 2, step / 2, centerRadius, 311);
-  shape(marker, outline, "none", "#fff", 6);
-  shape(marker, outline, "none", "#14273a", 2.75);
-  shape(marker, "M0 -313 L-10 -328 H10Z", "#14273a");
+  shape(marker, outline, "none", "#fff", 3.5);
+  shape(marker, outline, "none", "#14273a", 1.75);
+  shape(marker, "M0 -311 L-5 -317 H5Z", "#14273a");
   wheel.setAttribute("aria-valuemax", birds.length);
 }
 
@@ -251,7 +263,9 @@ const chips = Array.from({length: 7}, (_, index) => {
 function select(index) {
   const i = modulo(index);
   if (i === selected) return;
+  if (selected >= 0) labels.children[selected].classList.remove("current");
   selected = i;
+  labels.children[i].classList.add("current");
   const bird = birds[i];
   marker.setAttribute("transform", "rotate(" + 360 * (i + 0.5) / birds.length + ")");
   wheel.setAttribute("aria-valuenow", i + 1);
@@ -298,7 +312,7 @@ function spokeAt(event) {
   const x = event.clientX - rect.left - rect.width / 2;
   const y = event.clientY - rect.top - rect.height / 2;
   const radius = Math.hypot(x, y) * wheelSize / rect.width;
-  if (radius < centerRadius + 1 || radius > 314) return -1;
+  if (radius < centerRadius + 1 || radius > wheelSize / 2) return -1;
   const turn = Math.atan2(x, -y) / (2 * Math.PI);
   return modulo(Math.floor(turn * birds.length));
 }

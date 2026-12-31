@@ -6,7 +6,7 @@
 
 The [Texas electricity demand notebook](examples/PlumaPlot-Texas.ipynb) uses Hooded Grebe to compare a fixed reporting hour with the peak for each month. The [California least tern survey](examples/PlumaPlot-Colonies.ipynb) uses Green Hermit to show changes within a color band. Both notebooks include their data. Each compares a bird palette with Cividis using identical intervals. The [wave example](examples/PlumaPlot-First-Plot.ipynb) compares discrete and continuous scales.
 
-The [color wheel](docs/wheel.png) labels 150 palettes by ID. The [clockwise index](docs/wheel.csv) gives the position, bird name and swatch used to order each spoke.
+The [color wheel](https://yeehawadvisory.github.io/plumaplot/#FP076) opens on Barranquero andino (FP076). The interactive wheel and both full-size images show all 150 IDs around the rim. The [clockwise index](docs/wheel.csv) gives the position, bird name and swatch used to order each spoke.
 
 ### Four palettes change and Hooded Grebe ranks first
 

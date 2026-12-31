@@ -4,11 +4,16 @@
 
 PlumaPlot gives you 150 Matplotlib palettes inspired by birds of the Americas. Pick a spoke to see the bird, copy its seven colors or get the Python code.
 
-**[Open the interactive wheel](https://yeehawadvisory.github.io/plumaplot/)** · [Install from GitHub](#try-a-palette) · [Scripts and agents](#scripts-and-agents)
+**[Open the interactive wheel](https://yeehawadvisory.github.io/plumaplot/#FP076)** · [Install from GitHub](#try-a-palette) · [Scripts and agents](#scripts-and-agents)
 
-[![Color wheel of 150 bird palettes. Each spoke runs from dark at the center to light at the edge. Select the image to open the interactive wheel.](docs/wheel.png)](https://yeehawadvisory.github.io/plumaplot/)
+<a href="https://yeehawadvisory.github.io/plumaplot/#FP076">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel-dark.png">
+    <img src="https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel.png" alt="Open the interactive wheel of 150 palettes. Barranquero andino (Andean Motmot, FP076) sits in the center. Each spoke has seven colors and its FP ID at the rim.">
+  </picture>
+</a>
 
-[Browse all 150 birds](docs/palettes.md) · [Full-size image](docs/wheel.png) · [Wheel index (CSV)](docs/wheel.csv)
+[Browse all 150 birds](docs/palettes.md) · [Full size (light)](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel.png) · [Full size (dark)](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel-dark.png) · [Wheel index (CSV)](docs/wheel.csv)
 
 ## Try a palette
 
@@ -124,4 +129,4 @@ python -m pip install "https://github.com/yeehawadvisory/plumaplot/releases/down
 
 Created by **Federico Rubiano** · Published by [Yeehaw Advisory LLC](https://yeehawadvisory.com/)
 
-[Pluma](https://github.com/yeehawadvisory/pluma) · [Code license](LICENSE) · [Palette credits and reuse](NOTICE.md) · [Data](examples/data/SOURCES.md) · [Release notes](CHANGELOG.md)
+[Pluma](https://github.com/yeehawadvisory/pluma) · [Code license](LICENSE) · [Palette and illustration credits](NOTICE.md) · [Data](examples/data/SOURCES.md) · [Release notes](CHANGELOG.md)
