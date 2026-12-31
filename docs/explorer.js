@@ -102,7 +102,13 @@ function band(start, end, inner, outer) {
     "L" + point(end, inner) + "A" + inner + " " + inner + " 0 0 0 " + point(start, inner) + "Z";
 }
 
+const wheelSize = wheel.viewBox.baseVal.width;
+const centerRadius = 135;
+const firstBand = centerRadius + 2;
+const lastBand = 294;
+
 function drawWheel() {
+  byId("illustration").style.setProperty("--center-radius", 100 * centerRadius / wheelSize + "%");
   const step = 2 * Math.PI / birds.length;
   const spokes = byId("spokes");
   birds.forEach((bird, i) => {
@@ -110,15 +116,16 @@ function drawWheel() {
     const end = step * (i + 0.976);
     const spoke = document.createElementNS("http://www.w3.org/2000/svg", "g");
     spoke.dataset.id = bird.id;
+    const bandWidth = (lastBand - firstBand) / bird.colors.length;
     bird.colors.forEach((color, k) => {
-      const inner = 182 + 16 * k;
-      shape(spoke, band(start, end, inner, inner + 15.6), color);
+      const inner = firstBand + bandWidth * k;
+      shape(spoke, band(start, end, inner, inner + bandWidth - 0.4), color);
     });
     shape(spoke, band(start, end, 298, 309), bird.colors[bird.rim]);
     spokes.append(spoke);
   });
   const marker = byId("marker");
-  const outline = band(-step / 2, step / 2, 180, 311);
+  const outline = band(-step / 2, step / 2, centerRadius, 311);
   shape(marker, outline, "none", "#fff", 6);
   shape(marker, outline, "none", "#14273a", 2.75);
   shape(marker, "M0 -313 L-10 -328 H10Z", "#14273a");
@@ -290,8 +297,8 @@ function spokeAt(event) {
   const rect = wheel.getBoundingClientRect();
   const x = event.clientX - rect.left - rect.width / 2;
   const y = event.clientY - rect.top - rect.height / 2;
-  const radius = Math.hypot(x, y) * 660 / rect.width;
-  if (radius < 181 || radius > 314) return -1;
+  const radius = Math.hypot(x, y) * wheelSize / rect.width;
+  if (radius < centerRadius + 1 || radius > 314) return -1;
   const turn = Math.atan2(x, -y) / (2 * Math.PI);
   return modulo(Math.floor(turn * birds.length));
 }
