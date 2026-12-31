@@ -2,7 +2,7 @@
 
 Choose a bird to color a Matplotlib plot. The 150 palettes include 5, 7 or 33 discrete colors, continuous gradients and a separate accent. Created by **Federico Rubiano** and published by **Yeehaw Advisory LLC**.
 
-![Green Hermit applied to the same intensity field with seven bands and a gradient](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/v0.6.0rc2/examples/PlumaPlot-Green-Hermit.png)
+![Green Hermit applied to the same intensity field with seven bands and a gradient](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/v0.6.0/examples/PlumaPlot-Green-Hermit.png)
 
 ```python
 import numpy as np

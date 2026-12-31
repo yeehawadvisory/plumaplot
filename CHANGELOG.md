@@ -1,8 +1,8 @@
 # PlumaPlot releases
 
-## 0.6.0rc3 (candidate)
+## 0.6.0 · 30 December 2026
 
-The 150 FP identifiers, scientific identities, swatches, accents, gradients and regional spellings are unchanged. Installation of this candidate is separate from the published 0.6.0rc2 package.
+The 150 FP identifiers, scientific identities, swatches, accents, gradients and regional spellings are unchanged. For notebooks written against 0.6.0rc2, check the changes below before updating.
 
 ### Updating a notebook
 
@@ -29,7 +29,7 @@ To reproduce an older plot, use the FP ID or full key in this table.
 | `swallow` | `FP127` | `swallow_tailed_hummingbird` |
 | `toco` | `FP110` | `toco_toucan` |
 
-### New in this candidate
+### New in this release
 
 - `catalog()` and `search()` return JSON-compatible records including names, family and native range. Geographic results are text matches.
 - `preview()` and `compare()` return Matplotlib figures with the highlight shown separately.

@@ -15,7 +15,7 @@ from ._recommend import recommend
 if TYPE_CHECKING:
     from matplotlib.colors import Colormap, ListedColormap
 
-__version__ = "0.6.0rc3"
+__version__ = "0.6.0"
 __all__ = ("AmbiguousNameError", "available", "list_palettes", "catalog", "search",
            "info", "names", "palette", "accent", "cmap", "balanced", "preview",
            "compare", "recommend")

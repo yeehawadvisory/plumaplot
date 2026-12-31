@@ -22,7 +22,7 @@ The choice depends on what matters in the chart. In original sRGB, Viridis and I
 
 ### Choose a seven-band heatmap
 
-Starting in PlumaPlot 0.6.0rc3, `pp.recommend()` returns up to five measured palettes with no lightness drops across the six primary views. It ranks the largest minimum CAM02-UCS gap first, breaking ties by lower worst-case step CV and then FP ID.
+Starting in PlumaPlot 0.6.0, `pp.recommend()` returns up to five measured palettes with no lightness drops across the six primary views. It ranks the largest minimum CAM02-UCS gap first, breaking ties by lower worst-case step CV and then FP ID.
 
 ```python
 import plumaplot as pp

@@ -1,6 +1,6 @@
 # Birds of the Americas
 
-Choose a palette with an FP identifier, scientific name or common name. The swatches run from low to high. The separate accent is intended for highlights. The key column shows the full Python key in 0.6.0rc3. For regional names use `pp.names("FP076")`.
+Choose a palette with an FP identifier, scientific name or common name. The swatches run from low to high. The separate accent is intended for highlights. The key column shows the full Python key in 0.6.0. For regional names use `pp.names("FP076")`.
 
 [Back to PlumaPlot](../README.md) · [Name sources](../NOTICE.md)
 

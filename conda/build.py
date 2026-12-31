@@ -23,7 +23,7 @@ def digest(path):
 def build():
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
-    os.environ.setdefault("SOURCE_DATE_EPOCH", "1798416000")
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "1798588800")
     with TemporaryDirectory() as folder:
         stage = Path(folder)
         package = stage / "plumaplot"

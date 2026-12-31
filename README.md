@@ -20,15 +20,9 @@ conda activate plumaplot
 python -I -c "import plumaplot as pp; print(pp.__version__, len(pp.available()))"
 ```
 
-The [Yeehaw channel](https://anaconda.org/yeehawadvisory/plumaplot) currently offers `0.6.0rc2`. To reproduce a notebook with that release, use `yeehawadvisory::plumaplot=0.6.0rc2` in the create command. In Jupyter, select a Python kernel from the environment containing PlumaPlot.
+The [Yeehaw channel](https://anaconda.org/yeehawadvisory/plumaplot) supplies PlumaPlot. Conda resolves NumPy and Matplotlib from your configured channels. In Jupyter, choose a Python kernel from the environment containing PlumaPlot.
 
-The [candidate changes](CHANGELOG.md) below require `0.6.0rc3`. To try this checkout before release, run the following from its root. Keep this directory as the working directory for Python.
-
-```sh
-conda create -n plumaplot-preview python=3.13 numpy matplotlib-base
-conda activate plumaplot-preview
-python -c "import plumaplot as pp; print(pp.__version__)"
-```
+For an existing environment, activate it and run `conda install yeehawadvisory::plumaplot=0.6.0`. See the [migration table](CHANGELOG.md) before updating notebooks that use short names like `macaw`. For a local build, follow the [build instructions](conda/README.md).
 
 ## Make a heatmap
 
@@ -50,7 +44,7 @@ plt.show()
 
 For a continuous gradient use `pp.cmap("FP080")`. To switch birds, try `pp.cmap("Andean Motmot")` or its regional name `pp.cmap("Relojero Andino")`.
 
-## Find a palette in 0.6.0rc3
+## Find a palette
 
 ```python
 import plumaplot as pp
@@ -84,7 +78,7 @@ For a seven-band heatmap, `pp.recommend(plot="heatmap", colors=7, colorblind_saf
 | Look up scientific names and scale data | `pp.info("FP043")` |
 | Try experimental perceptual resampling | `pp.balanced("FP043")` |
 
-Each bird supplies three discrete scales and one continuous gradient. The 150 families give you 600 standard plotting choices. Use an FP identifier when a regional name refers to more than one bird.
+Each bird supplies three discrete scales and one continuous gradient. The 150 species span 39 families and give you 600 standard plotting choices. Use an FP identifier when a regional name refers to more than one bird.
 
 ## Check the colors against the task
 
