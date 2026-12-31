@@ -11,7 +11,8 @@ from conda_package_handling import api
 from setuptools.build_meta import build_wheel
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("__init__.py", "_names.py", "colors.json", "balanced.json", "names.json", "catalog.json")
+FILES = ("__init__.py", "_names.py", "_preview.py", "_recommend.py", "py.typed",
+         "colors.json", "balanced.json", "names.json", "catalog.json", "ranges.json", "seven.csv")
 URL = "https://github.com/yeehawadvisory/plumaplot"
 
 
@@ -33,7 +34,7 @@ def build():
         for name, expected in metadata["sha256"].items():
             if digest(package / name) != expected:
                 raise ValueError(f"Catalog checksum mismatch for {name}")
-        for name in ("LICENSE", "NOTICE.md", "pyproject.toml"):
+        for name in ("LICENSE", "NOTICE.md", "pyproject.toml", "PYPI.md"):
             shutil.copyfile(ROOT / name, stage / name)
         previous = Path.cwd()
         try:

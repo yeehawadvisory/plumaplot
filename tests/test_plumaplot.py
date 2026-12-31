@@ -33,7 +33,7 @@ class Catalog(unittest.TestCase):
         for key, record in NAMES.items():
             self.assertEqual(record["id"], ROWS[key]["id"])
             self.assertEqual(record["species"], ROWS[key]["species"])
-            self.assertEqual(pp.names(key), tuple(record["names"]))
+            self.assertEqual(pp.names(record["id"]), tuple(record["names"]))
             self.assertEqual(pp.info(record["id"])["id"], record["id"])
 
     def test_reviewed_colors(self):
@@ -42,7 +42,7 @@ class Catalog(unittest.TestCase):
         for key, r in ROWS.items():
             code = r["id"]
             self.assertEqual(pp.palette(code),tuple(r["scales"]["7"]))
-            self.assertEqual(pp.palette(r["species"]),pp.palette(key))
+            self.assertEqual(pp.palette(r["species"]),pp.palette(code))
             self.assertEqual(pp.info(code)["id"],code)
             self.assertEqual(pp.accent(code),r['accent'])
             self.assertNotIn(pp.accent(code),pp.palette(code,33))

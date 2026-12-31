@@ -4,7 +4,7 @@ A map can put plenty of distance between its colors and still imply the wrong or
 
 ## Seven ordered bands
 
-[Results for every palette](seven.csv) compare the same seven positions on each scale. A **larger minimum gap** means more distance between the closest neighbors in the model. Gap and CV columns use CAM02-UCS unless labeled otherwise. A **lower step CV** means the distances are more even. The worst case for each column can occur under a different view.
+[Results for every palette](../plumaplot/seven.csv) compare the same seven positions on each scale. A **larger minimum gap** means more distance between the closest neighbors in the model. Gap and CV columns use CAM02-UCS unless labeled otherwise. A **lower step CV** means the distances are more even. The worst case for each column can occur under a different view.
 
 | Palette | Original gap | Smallest gap over six views | Highest step CV | Smallest OKLab gap | Smallest L* step |
 |---|---:|---:|---:|---:|---:|
@@ -19,6 +19,21 @@ A map can put plenty of distance between its colors and still imply the wrong or
 The median of the 150 birds was **10.03** for the smallest gap and **30.99%** for the highest CV. Eleven birds exceeded all three colored references on the smallest CAM02-UCS gap. **Green Hermit and Andean Avocet** retained a lead in both color spaces with no lightness drops across the additional checks.
 
 The choice depends on what matters in the chart. In original sRGB, Viridis and Inferno both had wider minimum gaps than these two birds. Cividis had more even worst-case spacing. Seven equally spaced lightness steps from black to white came close to Green Hermit in CAM02-UCS and exceeded both birds in OKLab. These results cannot isolate the effect of hue from the effect of lightness range.
+
+### Choose a seven-band heatmap
+
+Starting in PlumaPlot 0.6.0rc3, `pp.recommend()` returns up to five measured palettes with no lightness drops across the six primary views. It ranks the largest minimum CAM02-UCS gap first, breaking ties by lower worst-case step CV and then FP ID.
+
+```python
+import plumaplot as pp
+
+choices = pp.recommend(plot="heatmap", colors=7, colorblind_safe=True, limit=5)
+for row in choices:
+    print(row["id"], row["english"], row["min_gap"])
+cmap = pp.cmap(choices[0]["key"], n=7)
+```
+
+The optional `colorblind_safe=True` filter requires `lead_and_order=True` across the additional checks below. Only FP080 and FP138 qualify in this edition. Simulations cannot certify accessibility. These rankings apply only to seven-band heatmaps.
 
 ## Continuous gradients
 
@@ -42,7 +57,7 @@ Run from the repository root in a Python environment with NumPy and Matplotlib. 
 python -B benchmarks/study.py
 ```
 
-This checks two color conversions, recomputes the seven-band results, prints the continuous comparison and verifies all 154 rows in [seven.csv](seven.csv). Use `--write` to replace the table when testing different inputs. Comparisons use unrounded values. The CSV retains five decimal places.
+This checks two color conversions, recomputes the seven-band results, prints the continuous comparison and verifies all 154 rows in [seven.csv](../plumaplot/seven.csv). The `--write` option replaces `plumaplot/seven.csv`, the same table that supplies recommendations. The study compares unrounded values. The CSV retains five decimal places.
 
 ### Measurement choices
 

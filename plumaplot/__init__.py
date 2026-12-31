@@ -1,53 +1,74 @@
-"""Sequential color scales for 150 birds of the Americas, by Federico Rubiano."""
-import json
+"""Bird-inspired sequential color scales by Federico Rubiano."""
+from __future__ import annotations
+
 from copy import deepcopy
 from functools import lru_cache
-from importlib.resources import files
+from typing import TYPE_CHECKING, Optional
 
-from ._names import lookup as _lookup, names
+from ._names import (
+    AmbiguousNameError, Bird, _KEYS, _load, catalog, describe as _describe,
+    list_palettes, lookup as _lookup, names, search,
+)
+from ._preview import compare, preview
+from ._recommend import recommend
 
-__version__ = "0.6.0rc2"
-__all__ = ("available", "info", "names", "palette", "accent", "cmap", "balanced")
+if TYPE_CHECKING:
+    from matplotlib.colors import Colormap, ListedColormap
 
-
-def _load(name):
-    return json.loads(files(__package__).joinpath(name).read_text(encoding="utf-8"))
-
+__version__ = "0.6.0rc3"
+__all__ = ("AmbiguousNameError", "available", "list_palettes", "catalog", "search",
+           "info", "names", "palette", "accent", "cmap", "balanced", "preview",
+           "compare", "recommend")
 
 _COLORS = _load("colors.json")
 
 
-def available():
-    """Return the 150 plotting keys in alphabetical order."""
-    return tuple(sorted(_COLORS))
+class PaletteInfo(Bird):
+    """Public metadata plus swatches, accent and plumage detail."""
+
+    accent: str
+    mark: str
+    scales: dict[str, list[str]]
 
 
-def info(bird):
-    """Return an independent copy of the bird's labels, ID, scales and accent."""
-    return deepcopy(_COLORS[_lookup(bird)])
+def available() -> tuple[str, ...]:
+    """Alias for list_palettes(). Use catalog() for labels and permanent IDs."""
+    return list_palettes()
 
 
-def accent(bird):
+def info(bird: str) -> PaletteInfo:
+    """Return one independent, JSON-ready record including the canonical key."""
+    k = _lookup(bird)
+    item = _COLORS[k]
+    return PaletteInfo(**_describe(k), accent=item["accent"], mark=item["mark"],
+                       scales=deepcopy(item["scales"]))
+
+
+def accent(bird: str) -> str:
     """Return the separate plumage highlight, outside the ordered scale."""
     return _COLORS[_lookup(bird)]["accent"]
 
 
-def palette(bird, n=7, *, reverse=False):
-    """Return a tuple of 5, 7 or 33 hexadecimal sRGB colors, dark to light."""
+def _scale(key: str, n: int, reverse: bool) -> tuple[str, ...]:
     if type(n) is not int or n not in (5, 7, 33):
         raise ValueError("Choose 5, 7 or 33 colors.")
-    seq = tuple(_COLORS[_lookup(bird)]["scales"][str(n)])
+    seq = tuple(_COLORS[key]["scales"][str(n)])
     return seq[::-1] if reverse else seq
 
 
-def _label(key, suffix, reverse):
-    return f"plumaplot_{key}{suffix}" + ("_r" if reverse else "")
+def palette(bird: str, n: int = 7, *, reverse: bool = False) -> tuple[str, ...]:
+    """Return 5, 7 or 33 hexadecimal sRGB colors, dark to light by default."""
+    return _scale(_lookup(bird), n, reverse)
 
 
-def cmap(bird, n=None, *, reverse=False):
+def _label(key: str, suffix: str, reverse: bool) -> str:
+    return f"plumaplot_{_KEYS[key]}{suffix}" + ("_r" if reverse else "")
+
+
+def cmap(bird: str, n: Optional[int] = None, *, reverse: bool = False) -> Colormap:
     """Make a Matplotlib gradient or a discrete map with exactly n bands."""
     key = _lookup(bird)
-    stops = palette(key, 33 if n is None else n, reverse=reverse)
+    stops = _scale(key, 33 if n is None else n, reverse)
     from matplotlib.colors import LinearSegmentedColormap, ListedColormap
     label = _label(key, "" if n is None else f"_{n}", reverse)
     if n is None:
@@ -56,11 +77,11 @@ def cmap(bird, n=None, *, reverse=False):
 
 
 @lru_cache(maxsize=1)
-def _tables():
+def _tables() -> dict:
     return _load("balanced.json")
 
 
-def balanced(bird, *, reverse=False):
+def balanced(bird: str, *, reverse: bool = False) -> ListedColormap:
     """Experimental 257-sample map with CAM02-UCS spacing along the same path."""
     key = _lookup(bird)
     from matplotlib.colors import ListedColormap

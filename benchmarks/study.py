@@ -117,7 +117,7 @@ def continuous(label, maps):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="Replace seven.csv with this run")
+    parser.add_argument("--write", action="store_true", help="Replace plumaplot/seven.csv with this run")
     args = parser.parse_args()
     print(f"PlumaPlot {pp.__version__} · NumPy {np.__version__} · Matplotlib {mpl.__version__}")
     np.testing.assert_allclose(lightness(neutral()), np.linspace(0, 100, 7), atol=1e-9)
@@ -130,7 +130,7 @@ def main():
     for key in REFS:
         continuous(key.title(), [mpl.colormaps[key]])
 
-    path = HERE / "seven.csv"
+    path = HERE.parent / "plumaplot" / "seven.csv"
     if args.write:
         with path.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")

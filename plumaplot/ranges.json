@@ -1,0 +1,602 @@
+{
+  "FP001": {
+    "family": "Trochilidae",
+    "native_range": "breeds Alaska to northwestern USA; winters to southern Mexico"
+  },
+  "FP002": {
+    "family": "Trochilidae",
+    "native_range": "breeds southwestern Alaska to northwestern Baja California (northwestern Mexico); winters to northern Mexico"
+  },
+  "FP003": {
+    "family": "Accipitridae",
+    "native_range": "various forest and woodland habitats near water from northern Alaska, including the Aleutians and northern Canada eastward to eastern Canada to Labrador, and southward across most US to southern California, the Gulf of Mexico coast and southern Florida; winters southward to northern and northwestern Mexico"
+  },
+  "FP004": {
+    "family": "Corvidae",
+    "native_range": "coniferous and mixed coniferous forest from northwestern Alaska (not including the north slope) eastward across Canada (except Arctic islands) to northern Labrador and Newfoundland (northeastern Canada), and southward to far northeastern USA (range contracting northward in some areas), southward in mountains of western USA to northern California, and eastward to western South Dakota (Black Hills), central Colorado, and northern New Mexico"
+  },
+  "FP005": {
+    "family": "Turdidae",
+    "native_range": "breeds in humid forest, mostly coniferous from northern Alaska eastward to western Northwest Territories (northwestern Canada) and southward to far northern California and western Montana; winters southward to southern California and northern Baja California (northwestern Mexico)"
+  },
+  "FP006": {
+    "family": "Corvidae",
+    "native_range": "coniferous and mixed deciduous forest and woodland from south-central Alaska eastward to southwestern Yukon (western Canada), southward to southern California, New Mexico, and through the mountains of Mexico to north-central Nicaragua"
+  },
+  "FP007": {
+    "family": "Phasianidae",
+    "native_range": "coniferous forest from northern Alaska eastward across most Canada to Newfoundland and Labrador, and southward to northern US, in the west southward in the Rocky Mountains to northeastern Oregon and central Idaho, and in the east southward to northern Wisconsin, northern Michigan, and New York (formerly)"
+  },
+  "FP008": {
+    "family": "Phasianidae",
+    "native_range": "aspen and other woods of lowlands to mountains of USA and Canada, from western Alaska eastward to Labrador, in south to central California and southern Rocky Mountains, in east south mainly through Appalachians; range has contracted in many areas (especially central USA) and has been introduced locally"
+  },
+  "FP009": {
+    "family": "Paridae",
+    "native_range": "deciduous and mixed forest and woodland, including gardens and towns, from northwestern Alaska (but not the north slope) eastward to Newfoundland (eastern Canada), southward to far northern California, central New Mexico, southern Kansas, and New Jersey, and in Appalachians to far western North Carolina and adjacent Tennessee; some short-range wandering in winter"
+  },
+  "FP010": {
+    "family": "Picidae",
+    "native_range": "boreal forest of northern North America"
+  },
+  "FP011": {
+    "family": "Picidae",
+    "native_range": "various habitats with standing trees and open ground from western Alaska eastward across Canada to Newfoundland, and southward across most US to southern California, northern Baja California (Mexico), southwestern Texas, the Gulf of Mexico coast and southern Florida; in Mexico southward along the Sierra Madre Occidental and Oriental to northern Michoacan, northern Oaxaca, and in mountains of Guerrero to southern Oaxaca; also in Cuba and Grand Cayman Island"
+  },
+  "FP012": {
+    "family": "Picidae",
+    "native_range": "coniferous and deciduous forest from western Canada southward along the Cascade Range and Sierra Nevada to central California, USA, and along the Rocky Mountains to northern Idaho and western Montana, eastward across central Canada to Nova Scotia and New Brunswick, southward in central Canada and USA, west of the Great Lakes, to eastern Texas and the Gulf of Mexico coast, and southward along the Atlantic coast to southern Florida"
+  },
+  "FP013": {
+    "family": "Turdidae",
+    "native_range": "disjunctly in varied habitats from orchards to pine savanna, from eastern Saskatchewan eastward to Nova Scotia (south-central to southeastern Canada), southward in east-central and eastern USA to southern Texas, the Gulf coast, and southern Florida, Bermuda, and mountains from southern Arizona and Mexico to northeastern Nicaragua; some winter withdrawal from far north of range"
+  },
+  "FP014": {
+    "family": "Turdidae",
+    "native_range": "breeds western North America (Alaska to central Mexico); winters to Baja California"
+  },
+  "FP015": {
+    "family": "Corvidae",
+    "native_range": "deciduous, coniferous and mixed forest and woodland from eastern British Columbia eastward to Newfoundland (southwestern to northeastern Canada), southward to south-central Texas, the Gulf coast, and southern Florida (southeastern USA)"
+  },
+  "FP016": {
+    "family": "Trochilidae",
+    "native_range": "breeds eastern Canada and USA; winters Mexico to Panama"
+  },
+  "FP017": {
+    "family": "Trochilidae",
+    "native_range": "breeds drier parts of southern British Columbia to northwestern Mexico; winters to southern Mexico"
+  },
+  "FP018": {
+    "family": "Cardinalidae",
+    "native_range": "forest edges, shrubland, woodland, marsh edges, hedgerows, and fields in eastern North America, from southeastern Canada southward to southern Florida, and along the Gulf of Mexico coast to the Yucatan Peninsula southward to northern Belize and northern Guatemala; in North America westward to south-central Canada and north-central US in Minnesota, and southward to Arizona, northwestern Mexico and southern Baja California; also in the Pacific coast (including nearby island groups) southward to the Isthmus of Tehuantepec"
+  },
+  "FP019": {
+    "family": "Cardinalidae",
+    "native_range": "breeds southern USA and northern Mexico; winters to Bahamas, Cuba, Jamaica, Yucatan Peninsula, and western Panama"
+  },
+  "FP020": {
+    "family": "Cardinalidae",
+    "native_range": "breeds Canada and USA; winters to Greater Antilles, Colombia, and Venezuela"
+  },
+  "FP021": {
+    "family": "Cardinalidae",
+    "native_range": "breeds southern British Columbia to northwestern Baja California and western Texas; winters in Mexico"
+  },
+  "FP022": {
+    "family": "Tyrannidae",
+    "native_range": "breeds south-central USA; winters to western Panama"
+  },
+  "FP023": {
+    "family": "Cuculidae",
+    "native_range": "arid southwestern USA to southern Mexico"
+  },
+  "FP024": {
+    "family": "Corvidae",
+    "native_range": "Rio Grande Valley of Texas southward on Caribbean slope and Pacific slope from southern Nayarit to Jalisco, but more commonly from Guerrero southward to western Guatemala, to northern Guatemala, Belize, and western and north-central Honduras; South American population ranges from mountains of northern Venezuela to Andes of western Venezuela, Colombia, eastern Ecuador, eastern Peru, and northwestern Bolivia"
+  },
+  "FP025": {
+    "family": "Parulidae",
+    "native_range": "breeds central Texas (Edward Plateau); winters to Nicaragua"
+  },
+  "FP026": {
+    "family": "Vireonidae",
+    "native_range": "breeds Oklahoma (formerly southern Kansas) to northern Mexico (Coahuila); winters to Guerrero"
+  },
+  "FP027": {
+    "family": "Falconidae",
+    "native_range": "southern USA (Arizona to Texas; Florida) and Mexico (including the Tres Marías Islands) southward to Tierra del Fuego and the Falkland Islands"
+  },
+  "FP028": {
+    "family": "Icteridae",
+    "native_range": "freshwater and salt marshes, including meadows and cultivated fields from southern Alaska and Yukon eastward to Labrador (northwestern to eastern Canada), and to southern Florida, northern Bahamas, northern Baja California, and soutward across Mexico to coastal Yucatan Peninsula and locally in Central America to northwestern Costa Rica; largely resident, with winter wandering"
+  },
+  "FP029": {
+    "family": "Fringillidae",
+    "native_range": "breeds in weedy and grassy fields, orchards, bushy areas, and gardens from southern British Columbia eastward to southwestern Newfoundland (southwestern to southeastern Canada) southward through southern California and to northern Louisiana and Georgia; winters southward to northern Baja California and northern (northwestern Mexico), Veracruz (eastern Mexico), and southern Florida"
+  },
+  "FP030": {
+    "family": "Icteridae",
+    "native_range": "breeds eastern North America (southern Canada to southern USA); winters to northern South America"
+  },
+  "FP031": {
+    "family": "Icteridae",
+    "native_range": "breeds in varied native and exotic grasslands and prairies from southern Canada (central British Columbia to Saskatchewan) southward across western and central USA to northern Baja California, and in central Mexico southward to northern Jalisco and Guanajuato; largely resident but northern birds winter in the USA southward to the Gulf coast and southward to southern Baja California and central Mexico"
+  },
+  "FP032": {
+    "family": "Anatidae",
+    "native_range": "breeds mainly inland waters of southern Canada from southern British Colombia and Montana to southern California in the west, and eastern Saskatchewan eastward to Nova Scotia and southward to east-central Texas and southern Florida and Cuba; mainly resident in west of range; in east winters mainly from east-central USA southward to central Mexico and the Bahamas"
+  },
+  "FP033": {
+    "family": "Phasianidae",
+    "native_range": "forest, edge and adjacent fields in lowlands to mountains from southern Great Plains (central USA), southeastern Canada, and eastern USA southward through central Mexico; widely introduced elsewhere, especially Tasmania, New Zealand, New Caledonia, Hawaiian Islands (mainly Molokai, Lanai, Maui, and Hawaii), southwestern Canada, western USA, and the Greater Antilles"
+  },
+  "FP034": {
+    "family": "Threskiornithidae",
+    "native_range": "southern USA to northern Argentina, Brazil, and West Indies"
+  },
+  "FP035": {
+    "family": "Parulidae",
+    "native_range": "breeds in woodland near water, mainly in eastern USA (southern Minnesota and southern Ontario eastward to New Jersey, and eastern Texas to northern Florida); winters southeastern Mexico to western Ecuador and Lesser Antilles"
+  },
+  "FP036": {
+    "family": "Trochilidae",
+    "native_range": "breeds mountains of British Columbia to southwestern USA and northern Baja California; winters to southern Mexico"
+  },
+  "FP037": {
+    "family": "Trochilidae",
+    "native_range": "breeds mountains of southwestern USA to Mexico and Guatemala; withdraws from USA in winter"
+  },
+  "FP038": {
+    "family": "Trochilidae",
+    "native_range": "breeds arid southwestern USA to southern Baja California and northwestern Mexico; withdraws from south-central USA in winter and reaches west-central Mexico"
+  },
+  "FP039": {
+    "family": "Trochilidae",
+    "native_range": "southern Oregon to southern California including the Channel Islands; winters to central Mexico"
+  },
+  "FP040": {
+    "family": "Trochilidae",
+    "native_range": "drier and riparian woodland from lowlands to mountains of southeastern Arizona and southwestern New Mexico (southwestern USA) on Pacific slope and central Nuevo León on Caribbean slope (northern Mexico) south to Puebla (south-central Mexico); some withdrawal from north in winter"
+  },
+  "FP041": {
+    "family": "Trochilidae",
+    "native_range": "drier woodland and riparian areas of lowlands to hills from southeastern Arizona (southwestern USA) through Pacific slope of Mexico to southern Oaxaca and eastward to Puebla"
+  },
+  "FP042": {
+    "family": "Trochilidae",
+    "native_range": "drier forest and woodland of lowlands and hills from southeastern Arizona (southwestern USA) through Pacific slope of Mexico and inland to central Veracruz southward through southern Honduras"
+  },
+  "FP043": {
+    "family": "Trochilidae",
+    "native_range": "montane forest and edge of southeastern Arizona (southwestern USA) on Pacific slope and central Nuevo León on Caribbean slope southward through northern Nicaragua"
+  },
+  "FP044": {
+    "family": "Trochilidae",
+    "native_range": "mountains of southern Arizona, New Mexico, and Texas to northeastern Nicaragua"
+  },
+  "FP045": {
+    "family": "Trochilidae",
+    "native_range": "mountains from southeastern Arizona, southwestern New Mexico, and southwestern Texas (southwestern USA) southward through transvolcanic belt of central Mexico to south-central Oaxaca"
+  },
+  "FP046": {
+    "family": "Odontophoridae",
+    "native_range": "Oregon to southern Baja California (western USA to northwestern Mexico); introduced to Corsica, King and Norfolk islands (Australia), New Zealand (North and South islands), Hawaiian Islands (Molokai, Maui, Hawaii), far southwestern Canada, northwestern USA, and central Chile and west-central Argentina"
+  },
+  "FP047": {
+    "family": "Odontophoridae",
+    "native_range": "desert typically with mesquite in lowlands and hills from southeastern California and western Colorado (southwestern USA) to central Sinaloa and far northern Chihuahua (northwestern Mexico); introduced Hawaiian Islands (Lanai, Kaho'olawe, and Hawaii)"
+  },
+  "FP048": {
+    "family": "Cathartidae",
+    "native_range": "formerly southern California; extinct in the wild, then reintroduced mainly to Pinnacles and Big Sur National Parks (central California), Los Padres and Sespe areas (southern California), San Pedro Martir (northern Baja California); and Grand Canyon and Zion National Parks areas (northern Arizona)"
+  },
+  "FP049": {
+    "family": "Picidae",
+    "native_range": "oak and pine-oak forest from western Oregon, USA (occasionally northward to Washington and British Columbia, southwestern Canada), southward across California to northern Baja California Norte (and isolated in southern Baja California Peninsula), in Mexico; in mountainous regions of Arizona, New Mexico and southern Texas southward along the Sierra Madre Oriental and Occidental southeastward across montane regions of Central America, including Belize and northern El Salvador, eastward to western Panama; in South America only the Andes of Colombia southward to northern Nariño and Putumayo"
+  },
+  "FP050": {
+    "family": "Trogonidae",
+    "native_range": "dry forest, woodland, and scrub from southeastern Guatemala eastward to northern Honduras and southward across El Salvador and western Nicaragua to northwestern Costa Rica"
+  },
+  "FP051": {
+    "family": "Parulidae",
+    "native_range": "montane forest of Arizona, western New Mexico, and southwestern Texas in west, and Nuevo León in east, southward through northern Nicaragua; some withdrawal of non-breeders from north in winter; repeated vagrancy to California and elsewhere"
+  },
+  "FP052": {
+    "family": "Tyrannidae",
+    "native_range": "disjunctly, southwestern USA from central California to northeastern Nicaragua, northern South America from Colombia to Guyana, and west of the Andes to southeastern Peru, and breeds northern Argentina and Uruguay to southern Brazil, Paraguay, and southeastern Bolivia; southern breeders winter from southeastern Colombia and eastern Ecuador to eastern Bolivia and central and eastern Brazil"
+  },
+  "FP053": {
+    "family": "Corvidae",
+    "native_range": "oak and/or pine in mountains of south-central Arizona and southwestern New Mexico, and southwestern Texas southward to Jalisco in the west and Hidalgo in the east (central Mexico)"
+  },
+  "FP054": {
+    "family": "Cardinalidae",
+    "native_range": "breeds western North America; winters to western Panama"
+  },
+  "FP055": {
+    "family": "Parulidae",
+    "native_range": "montane pine-oak forest of Pacific slope from Sinaloa to Jalisco (western Mexico), thence across transvolcanic belt to central Veracruz and south-central Oaxaca"
+  },
+  "FP056": {
+    "family": "Trochilidae",
+    "native_range": "Cuba including Isla de la Juventud"
+  },
+  "FP057": {
+    "family": "Trochilidae",
+    "native_range": "Jamaica"
+  },
+  "FP058": {
+    "family": "Trochilidae",
+    "native_range": "Jamaica (except the far east)"
+  },
+  "FP059": {
+    "family": "Trochilidae",
+    "native_range": "montane forest and edge from central Veracruz on Caribbean slope and Guerrero on Pacific slope (central Mexico) southward through southern Mexico (except Yucatan Peninsula) through central Panama; some non-breeding movement to lower elevations"
+  },
+  "FP060": {
+    "family": "Trochilidae",
+    "native_range": "humid forest edge in hills on Caribbean slope of southern Honduras to western Panama, with post-breeding movement to lower elevations"
+  },
+  "FP061": {
+    "family": "Trochilidae",
+    "native_range": "montane forest and edge from northwestern Costa Rica to far western Panama"
+  },
+  "FP062": {
+    "family": "Trochilidae",
+    "native_range": "montane forest of southwestern Nicaragua to west-central Panama; an undescribed population perhaps of this species in Azuero Peninsula of south-central Panama"
+  },
+  "FP063": {
+    "family": "Trochilidae",
+    "native_range": "humid to dry forest and scrub from eastern Mexico (from southern Veracruz, including interior Yucatan Peninsula) southward along the Gulf of Mexico slope to eastern Panama, and the Pacific slope from far eastern Nicaragua to Panama, the lowlands of northern Colombia and western Venezuela (except the Guajira Peninsula), southward to the headwaters of the Cauca and Magdalena valleys, west of the Andes southward along Pacific Colombia to southwestern Ecuador and adjacent Peru"
+  },
+  "FP064": {
+    "family": "Trogonidae",
+    "native_range": "montane forest of Chiapas (southeastern Mexico) to northern Nicaragua and disjunctly northwestern Costa Rica to west-central Panama"
+  },
+  "FP065": {
+    "family": "Ramphastidae",
+    "native_range": "humid to semi-humid forest in the Gulf of Mexico slope in central Mexico, from Veracruz and adjacent Puebla eastward across most Central America, including the Yucatan Peninsula, to the lowlands of northern South America in northern Colombia and westernmost Venezuela"
+  },
+  "FP066": {
+    "family": "Psittacidae",
+    "native_range": "humid forest from easternmost Mexico, in Chiapas, northern Guatemala, and Belize, locally eastward in eastern Honduras and northern Nicaragua, southernmost Nicaragua, northern Costa Rica, the Pacific coast of Costa Rica and Panama to the Azuero Peninsula (and including Coiba); in South America in the lowlands of northern Colombia southward along the Magdalena Valley to southern Antioquia; and east of the Andes in the llanos, and Orinoco and Amazon basins from northern Venezuela southward across Amazonia to central Bolivia; in northeastern Brazil eastward to Maranhão"
+  },
+  "FP067": {
+    "family": "Momotidae",
+    "native_range": "deciduous woodland and edge in lowlands to hills from Yucatan Peninsula (excluding Cozumel), Pacific slope of southern Mexico from Chiapas to northern Guatemala, both slopes of eastern Guatemala to northern Honduras, and Pacific slope to northwestern Costa Rica"
+  },
+  "FP068": {
+    "family": "Icteridae",
+    "native_range": "Gulf-Caribbean lowlands of southeastern Mexico to central Panama"
+  },
+  "FP069": {
+    "family": "Cotingidae",
+    "native_range": "Gulf lowlands of southern Mexico (Veracruz) to southeastern Costa Rica"
+  },
+  "FP070": {
+    "family": "Cotingidae",
+    "native_range": "humid montane forest of Nicaragua to western Panama"
+  },
+  "FP071": {
+    "family": "Phoenicopteridae",
+    "native_range": "Caribbean region including coastal Yucatan Peninsula and coastal northern South America, and disjunctly in Galapagos"
+  },
+  "FP072": {
+    "family": "Todidae",
+    "native_range": "forest and woodland of Cuba including Isla de la Juventud"
+  },
+  "FP073": {
+    "family": "Trogonidae",
+    "native_range": "wooded habitats in lowlands to hills of Cuba and satellite islands"
+  },
+  "FP074": {
+    "family": "Todidae",
+    "native_range": "woodland and scrub of Puerto Rico"
+  },
+  "FP075": {
+    "family": "Trogonidae",
+    "native_range": "montane forest of Hispaniola; locally in coastal mangroves"
+  },
+  "FP076": {
+    "family": "Momotidae",
+    "native_range": "montane cloudforest in the western, central, and eastern Andes of Colombia southward along the eastern Andes of Ecuador and Peru to western Bolivia (La Paz)"
+  },
+  "FP077": {
+    "family": "Trochilidae",
+    "native_range": "arid scrub and forest borders, savanna, and open habitats from northern Colombia and western Venezuela southward in the Magdalena Valley to its headwaters (Huila), and southward in the Cauca Valley to southwestern Colombia (Río Patía Valley)"
+  },
+  "FP078": {
+    "family": "Trochilidae",
+    "native_range": "humid forest and borders from the Gulf of Mexico slope (eastern Veracruz and Oaxaca), southward to eastern Panama, on the Pacific slope of Costa Rica eastward to the Azuero Peninsula in southern Panama, in the lowlands of northern Colombia and western Venezuela eastward across northern Venezuela to Trinidad and Tobago, the Guianas, and northeastern Brazil, southward in interior Colombia to the headwaters of the Cauca and Magdalena valleys, and west of the Andes southward to southwestern Ecuador, east of the Andes across Amazonia from southern Venezuela southward to central Bolivia and Brazil (eastward to northern Maranhão and western Tocantins)"
+  },
+  "FP079": {
+    "family": "Trochilidae",
+    "native_range": "humid montane forest, scrub, treeline and shrubby paramo in the Sierra Nevada de Santa Marta, Sierra de Perijá and the Andes from western Venezuela southward across the Andes of Colombia and Ecuador to northwestern Argentina (southward to northern Mendoza) and northernmost Chile; also in the coastal mountains of northern Venezuela from Falcón eastward to Miranda, and in the tepuis of southern Venezuela, northern Brazil (Roraima and northern Amazonas) and adjacent Guyana"
+  },
+  "FP080": {
+    "family": "Trochilidae",
+    "native_range": "humid montane forest in the mountains of Costa Rica, Panama, and adjacent northwestern Colombia, mountains of northeastern Venezuela (northeastern Anzoategui to the Paría Peninsula, Sucre) and eastward to Trinidad, the Andes of western Venezuela southward in the western (southward to Cauca), central, and eastern Andes of Colombia, and southeastward in the eastern Andes of Peru to southeastern Peru (Puno)"
+  },
+  "FP081": {
+    "family": "Trochilidae",
+    "native_range": "montane cloudforest in the Andes from western Venezuela southwestward in the western, central and eastern Andes of Colombia, to northern Ecuador (southward to Cotopaxi and Napo)"
+  },
+  "FP082": {
+    "family": "Trochilidae",
+    "native_range": "montane cloudforest in the Andes of far southwestern Venezuela southwestward across the western, central, and eastern Andes of Colombia to northern Peru north of the Río Marañón, and the eastern Andes of Peru south of the Marañón southward to southern Peru (Cusco)"
+  },
+  "FP083": {
+    "family": "Trochilidae",
+    "native_range": "montane cloudforest in the coastal mountains of northern Venezuela (Falcón eastward to Miranda), the Sierra de Perijá, and Andes of western Venezuela southward in the western, central, and eastern Andes of Colombia to the Andes of northwestern Ecuador, and in the eastern Andes of Ecuador southward to northern Peru north of the Río Marañón (Cajamarca), the eastern Andes from northern Peru south and east of the Marañón, southward to central Bolivia (western Santa Cruz)"
+  },
+  "FP084": {
+    "family": "Trochilidae",
+    "native_range": "Andes of western Venezuela to northeastern Bolivia"
+  },
+  "FP085": {
+    "family": "Trochilidae",
+    "native_range": "elfin forest and shrubby paramo in the central Andes of Colombia, and the southernmost portion of the western Andes, southward in the western Andes of Ecuador to northern Loja, and in the eastern Andes to northernmost Peru, in Piura, Cajamarca and northern Lambayeque, north and west of the Río Marañón"
+  },
+  "FP086": {
+    "family": "Trochilidae",
+    "native_range": "western Andes of southwestern Colombia and northwestern Ecuador"
+  },
+  "FP087": {
+    "family": "Trochilidae",
+    "native_range": "Andes of Colombia and east slope of Andes of northwestern Ecuador"
+  },
+  "FP088": {
+    "family": "Trochilidae",
+    "native_range": "montane cloud forest and foothill forest in the coastal mountains of northern Venezuela, from Falcón eastward to Miranda, and in the Andes from western Venezuela and the Sierra de Perijá, southward thorugh the Andes from Colombia to Bolivia (northern Chuquisaca)"
+  },
+  "FP089": {
+    "family": "Trochilidae",
+    "native_range": "lowlands and foothills of northern and central Colombia"
+  },
+  "FP090": {
+    "family": "Trochilidae",
+    "native_range": "central Andes of Colombia (Quindío and Tolima)"
+  },
+  "FP091": {
+    "family": "Trochilidae",
+    "native_range": "Sierra Nevada de Santa Marta (northeastern Colombia)"
+  },
+  "FP092": {
+    "family": "Thraupidae",
+    "native_range": "locally in Andes of western Colombia"
+  },
+  "FP093": {
+    "family": "Thraupidae",
+    "native_range": "humid to semi-humid forest and adjacent open areas from western Panama southward along the Pacific slope to southwestern Ecuador and adjacent northern Peru, and in interior Colombia southward to the headwaters of the Cauca and upper Magdalena valleys"
+  },
+  "FP094": {
+    "family": "Thraupidae",
+    "native_range": "southeastern Mexico (San Luis Potosí) to the Guianas, Trinidad and Tobago, Pacific slope of South America southward to northwestern Peru, and throughout Amazonia"
+  },
+  "FP095": {
+    "family": "Thraupidae",
+    "native_range": "humid foothill and montane cloudforest in the coastal mountains of northern Venezuela, the Sierra de Perijá, and the Andes from western Venezuela southward to northernmost Peru, and south of the Río Marañón in the eastern Andes from Peru southward to central Bolivia"
+  },
+  "FP096": {
+    "family": "Thraupidae",
+    "native_range": "Andes of southwestern Colombia to northwestern Bolivia"
+  },
+  "FP097": {
+    "family": "Cotingidae",
+    "native_range": "humid foothill and montane forest in the Andes from western Venezuela southward along the Andes of Colombia to southwestern Ecuador and northeastern Peru north of the Río Marañón; and in the eastern Andes of Peru south of the Río Marañón, southward to central Bolivia"
+  },
+  "FP098": {
+    "family": "Capitonidae",
+    "native_range": "humid forest in the mountains of western Costa Rica eastward to far eastern Panama and adjacent Colombia, and in South America, in the Andes slopes of western Venezuela southwestward to the central and eastern Andes of Colombia, not including Sierra de Perijá, and southward along the eastern Andes to far northern Peru; west of the Andes in the foothills and slopes of the western Andes of Colombia southward to west-central Ecuador, including Cordillera de Chongon Colonche in the southwest"
+  },
+  "FP099": {
+    "family": "Semnornithidae",
+    "native_range": "montane cloudforest in the western Andes from northern Colombia, in southernmost Antioquia, southward to northern Ecuador, in Cotopaxi"
+  },
+  "FP100": {
+    "family": "Cracidae",
+    "native_range": "central Cauca Valley (Colombia), in both the western and central Andes; formerly (?) also on the west slope of the western Andes"
+  },
+  "FP101": {
+    "family": "Thraupidae",
+    "native_range": "Pacific slope of western Andes of Colombia"
+  },
+  "FP102": {
+    "family": "Thraupidae",
+    "native_range": "central and western Andes of Colombia"
+  },
+  "FP103": {
+    "family": "Thraupidae",
+    "native_range": "humid and semi-humid montane forest and cloudforest in the coastal mountains of northern Venezuela and the Andes, from northeastern Colombia and adjacent Venezuela southward to northern Peru north of the Río Marañón, and in the eastern Andes from northeastern Peru south of the Marañón, southward to southern Bolivia"
+  },
+  "FP104": {
+    "family": "Ramphastidae",
+    "native_range": "montane cloudforest in Sierra de Perijá, Sierra Nevada de Santa Marta, the Andes of western Venezuela southward along the central and eastern Andes of Colombia to far northern Peru north of the Río Marañón, and west of the Andes southward to southern Colombia, mostly north of the Río Patía in Cauca; in Peru south of the Río Marañón southward along the Andes to central Bolivia (westernmost Santa Cruz), including lowlands locally in Ucayali and Madre de Dios eastward to adjacent Brazil (Acre and adjacent Rondônia) and northernmost Bolivia (Pando)"
+  },
+  "FP105": {
+    "family": "Momotidae",
+    "native_range": "forest and edge of lowlands to hills of Amazonia and the Guianas from eastern Colombia to French Guiana and Amapá, southward to northwestern Argentina, eastern Paraguay, and São Paulo; also far northeastern Brazil"
+  },
+  "FP106": {
+    "family": "Psittacidae",
+    "native_range": "eastern Panama and Colombia eastward to Venezuela, the Guianas, and northern Brazil, southward to Bolivia and east-central Brazil; formerly occurred in Trinidad (recently reintroduced), Paraguay (where small population persists?, and perhaps northern Argentina"
+  },
+  "FP107": {
+    "family": "Psittacidae",
+    "native_range": "interior southern Brazil, far northwestern Paraguay, and adjacent eastern Bolivia"
+  },
+  "FP108": {
+    "family": "Psittacidae",
+    "native_range": "eastern Panama south and east of the Andes, to Bolivia, Brazil, and Paraguay; formerly also northeastern Argentina"
+  },
+  "FP109": {
+    "family": "Psittacidae",
+    "native_range": "northern Bolivia (Llanos de Moxos, Beni)"
+  },
+  "FP110": {
+    "family": "Ramphastidae",
+    "native_range": "varied drier, open woodland types of lowlands from the Guianas eastward to Piauí and southward through southeastern Peru (Pampas del Heath) and northern Argentina to Rio Grande do Sul (southeastern Brazil)"
+  },
+  "FP111": {
+    "family": "Ramphastidae",
+    "native_range": "tropical rainforest in the lowlands of northern Colombia, including the Magdalena Valley southward to Boyacá, eastward to the lowlands of western Venezuela, and to the eastern slope of the Andes of Venezuela southward across Amazonian Colombia, Ecuador and Peru to central Bolivia; in northern South America from Trinidad south and eastward across eastern and southern Venezuela and the Guianas, to the entire Amazon basin of Brazil, southward to Mato Grosso do Sul; also in the Atlantic Forest of eastern Brazil from Pernambuco southward to Santa Catarina"
+  },
+  "FP112": {
+    "family": "Cotingidae",
+    "native_range": "eastern Colombia to southern Venezuela, the Guianas, and northern Amazonian Brazil"
+  },
+  "FP113": {
+    "family": "Cotingidae",
+    "native_range": "southern Venezuela and the Guianas to northern Bolivia and Amazonian Brazil"
+  },
+  "FP114": {
+    "family": "Cotingidae",
+    "native_range": "eastern Colombia to southern Venezuela, the Guianas, northeastern Bolivia, and Amazonian Brazil"
+  },
+  "FP115": {
+    "family": "Thraupidae",
+    "native_range": "tropical rainforest in the upper Orinoco basin and the Guiana Shield from southern Venezuela southward across the Amazon basin to south-central and southwestern Brazil, southeastern Peru, and central Bolivia"
+  },
+  "FP116": {
+    "family": "Thraupidae",
+    "native_range": "coastal northeastern Brazil (southern Paraíba, eastern Pernambuco, and Alagoas)"
+  },
+  "FP117": {
+    "family": "Thraupidae",
+    "native_range": "southeastern Paraguay to southeastern Brazil and northeastern Argentina (Misiones)"
+  },
+  "FP118": {
+    "family": "Thraupidae",
+    "native_range": "humid forest in the Atlantic Forest region from northeastern Brazil (Ceará), southward to southeastern Brazil (northern Rio Grande do Sul), and to northeastern Argentina and adjacent Paraguay"
+  },
+  "FP119": {
+    "family": "Threskiornithidae",
+    "native_range": "coastal Colombia to Trinidad, the Guianas, and northeastern Brazil"
+  },
+  "FP120": {
+    "family": "Opisthocomidae",
+    "native_range": "Amazon and Orinoco basin lowlands and the Guianas"
+  },
+  "FP121": {
+    "family": "Accipitridae",
+    "native_range": "forest of Central America to northeastern Argentina and southern Brazil"
+  },
+  "FP122": {
+    "family": "Cathartidae",
+    "native_range": "southern Mexico to northern Argentina and Brazil"
+  },
+  "FP123": {
+    "family": "Eurypygidae",
+    "native_range": "far southern Mexico to south-central Peru (Junín and Cusco), andVenezuela, the Guianas, Amazonian Brazil, and eastern Bolivia"
+  },
+  "FP124": {
+    "family": "Trochilidae",
+    "native_range": "tropical rainforest in the Guiana Shield of eastern Venezuela, the Guianas and northern Brazil, including the northeastern Amazon (Amapá, northern Pará, and northeastern Maranhão), and southwestward across central Amazonia (to northern Rondônia and Mato Grosso)"
+  },
+  "FP125": {
+    "family": "Trochilidae",
+    "native_range": "eastern Venezuela, Trinidad, and the Guianas to northern Brazil"
+  },
+  "FP126": {
+    "family": "Trochilidae",
+    "native_range": "southeastern Brazil (Goiás and Minas Gerais to Rio Grande do Sul)"
+  },
+  "FP127": {
+    "family": "Trochilidae",
+    "native_range": "open savanna, Caatinga, campos rupestres, humid to semi-humid and gallery forest in southern Suriname and northeastern Brazil, and from northeastern Brazil, in northern Maranhão southward across interior Brazil and the Atlantic Forest of eastern Brazil to southern Rio Grande do Sul, eastern Uruguay, northeasternmost Argentina (Misiones and adjacent Corrientes), northern and eastern Paraguay, and westward across southern Brazil (to western Mato Grosso, eastern Rondônia and southern Amazonas), also in northern Bolivia west to Pampas del Heath in far southeastern Peru, and to the upper Río Urubamba Valley in Cusco, Peru"
+  },
+  "FP128": {
+    "family": "Trochilidae",
+    "native_range": "forest and scrub of east-central Brazil"
+  },
+  "FP129": {
+    "family": "Pipridae",
+    "native_range": "tropical rainforest from northwestern Colombia and western Venezuela eastward in the coastal cordillera of northern Venezuela (to Miranda) and southward from western Venezuela across the western Amazon basin to southwestern Brazil and northeastern Peru"
+  },
+  "FP130": {
+    "family": "Pipridae",
+    "native_range": "lowlands of southeastern Brazil (southern Bahia) to eastern Paraguay and northeastern Argentina"
+  },
+  "FP131": {
+    "family": "Trochilidae",
+    "native_range": "Andes of northern Peru (along east bank of Río Utcubamba)"
+  },
+  "FP132": {
+    "family": "Trochilidae",
+    "native_range": "vegetated valleys in arid northern Chile, in Vitor and Camarones valleys (Arica); historical records from southern Peru (Tacna and possibly Moquegua), and Lluta and Azapa valleys in far northern Chile; critically endangered"
+  },
+  "FP133": {
+    "family": "Trochilidae",
+    "native_range": "central Chile and Argentina to Tierra del Fuego; Juan Fernández Islands (far west of central Chile)"
+  },
+  "FP134": {
+    "family": "Picidae",
+    "native_range": "Nothofagus forest of southwestern Argentina and southern Chile"
+  },
+  "FP135": {
+    "family": "Cathartidae",
+    "native_range": "Andes and coasts of Colombia to Tierra del Fuego"
+  },
+  "FP136": {
+    "family": "Phoenicopteridae",
+    "native_range": "high Andes of southern Peru to northwestern Argentina and northern Chile"
+  },
+  "FP137": {
+    "family": "Phoenicopteridae",
+    "native_range": "Andes of southern South America; pampas of southern Brazil to southern Argentina"
+  },
+  "FP138": {
+    "family": "Recurvirostridae",
+    "native_range": "Andes of southern Peru to northern Chile and northwestern Argentina"
+  },
+  "FP139": {
+    "family": "Rallidae",
+    "native_range": "arid littoral of Peru and temperate Peru (upper Río Marañón) to Tierra del Fuego and Cape Horn Archipelago"
+  },
+  "FP140": {
+    "family": "Tyrannidae",
+    "native_range": "freshwater marshes with extensive reedbeds on the coast from northern Peru, in Piura, southward to southern Chile, and in the Andes from south-central Peru southward across Bolivia to northwestern Argentina; also in the pampas and grasslands from southeastern Brazil southward across Uruguay to southern Argentina, where seasonal; winters northward to northeastern Argentina, eastern Paraguay and southeastern Brazil"
+  },
+  "FP141": {
+    "family": "Hirundinidae",
+    "native_range": "breeds southern Chile and Argentina; winters north to Bolivia and Brazil"
+  },
+  "FP142": {
+    "family": "Psittacidae",
+    "native_range": "shrubland and savanna from the Andes of northern Argentina (Salta), southward to Patagonia (northern Santa Cruz), and eastward to southern Buenos Aires, locally in central Chile (northern Atacama and Coqumbo, and southward in regions Metropolitana, O'Higgins, and Maule); winters northward to northern Buenos Aires and southern Uruguay"
+  },
+  "FP143": {
+    "family": "Psittacidae",
+    "native_range": "temperate forest in the Andes of central Chile and Argentina southward to Tierra del Fuego"
+  },
+  "FP144": {
+    "family": "Phalacrocoracidae",
+    "native_range": "coastal north-central Peru to south-central Chile; isolated population in coastal southern Argentina"
+  },
+  "FP145": {
+    "family": "Laridae",
+    "native_range": "breeds islands off northern Peru to central Chile; ranges rarely northward to Ecuador"
+  },
+  "FP146": {
+    "family": "Thraupidae",
+    "native_range": "central Argentina and Chile to Tierra del Fuego"
+  },
+  "FP147": {
+    "family": "Anatidae",
+    "native_range": "breeds southern Chile, southern Argentina, and Falkland Islands; winters northward to central Chile and northern Argentina"
+  },
+  "FP148": {
+    "family": "Anatidae",
+    "native_range": "southern South America from Tierra del Fuego and Falkland Islands northward to central Chile, Uruguay, and far southern Brazil (Rio Grande do Sul); in winter northward to São Paulo (southeastern Brazil)"
+  },
+  "FP149": {
+    "family": "Anatidae",
+    "native_range": "southern Brazil to Paraguay, Uruguay, Tierra del Fuego, and Falkland Islands"
+  },
+  "FP150": {
+    "family": "Podicipedidae",
+    "native_range": "breeds submontane lakes of western Santa Cruz Province, southwestern Argentina; winters to Río Santa Cruz estuary and adjacent coast, southeastern Argentina"
+  }
+}
