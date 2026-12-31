@@ -1,4 +1,4 @@
-"""Public lookup behavior and migration guarantees for every original spelling."""
+"""Check exact palette selection and broader searches."""
 import json
 import pickle
 from pathlib import Path
@@ -28,39 +28,54 @@ class Discovery(unittest.TestCase):
                 self.assertEqual(pp.names(row["key"]), tuple(row["names"]))
                 self.assertTrue(row["family"] and row["native_range"])
 
-    def test_every_common_name_resolves_or_explains_the_collision(self):
+    def test_each_name_selects_one_palette(self):
         for bird in pp.catalog():
-            for label in bird["names"]:
-                with self.subTest(name=label, expected=bird["id"]):
-                    try:
-                        record = pp.info(label)
-                    except pp.AmbiguousNameError as error:
-                        self.assertIn(bird["id"], error.ids)
-                        self.assertIn(bird["key"], error.candidates)
-                        self.assertEqual([pp.info(k)["id"] for k in error.candidates],
-                                         list(error.ids))
-                    else:
-                        self.assertEqual(record["id"], bird["id"])
+            code = bird["id"]
+            for label in (code, bird["key"], bird["species"], *bird["names"]):
+                with self.subTest(label=label, expected=code):
+                    self.assertEqual(pp.info(label)["id"], code)
+                    self.assertEqual(pp.palette(label), pp.palette(code))
+                    self.assertEqual([r["id"] for r in pp.search(label)], [code])
 
-    def test_shared_aliases_never_get_silently_overridden(self):
-        for label, codes in (
-            ("Tangará Sietecolores", {"FP115", "FP116"}),
-            ("TANGARA SIETECOLORES", {"FP115", "FP116"}),
-            ("Colibri colirrojo", {"FP063", "FP126"}),
-            ("Guacamaya Roja", {"FP066", "FP108"}),
+    def test_spanish_titles_and_regional_spellings(self):
+        for label, code in [
+            ("Barranquero", "FP076"),
+            ("Barranquero andino", "FP076"),
+            ("Relojero Andino", "FP076"),
+            ("Tángara sietecolores", "FP116"),
+            ("TANGARA SIETECOLORES", "FP116"),
+            ("Colibrí colirrojo", "FP126"),
+            ("colibri-colirrojo", "FP126"),
+            ("Tángara del paraíso", "FP115"),
+            ("Amazilia colirrufa", "FP063"),
+        ]:
+            with self.subTest(label=label):
+                self.assertEqual(pp.info(label)["id"], code)
+                self.assertEqual([r["id"] for r in pp.search(label)], [code])
+
+    def test_search_terms_cannot_select_a_palette(self):
+        for term, expected in (
+            ("Azulejo", {"FP020", "FP094"}),
+            ("Flamenco", {"FP071", "FP137"}),
+            ("Guacamayo rojo", {"FP066", "FP108"}),
+            ("Guacamaya roja", {"FP066", "FP108"}),
+            ("Gallito de las rocas", {"FP097", "FP112"}),
+            ("Sietecolores", {"FP019", "FP086", "FP099", "FP115", "FP116", "FP140"}),
+            ("Siete Colores", {"FP019", "FP086", "FP099", "FP115", "FP116", "FP140"}),
             ("macaw", {"FP066", "FP106", "FP107", "FP108", "FP109"}),
         ):
-            with self.subTest(label=label):
+            with self.subTest(term=term):
+                found = {bird["id"] for bird in pp.search(term)}
+                self.assertTrue(expected.issubset(found))
                 with self.assertRaises(pp.AmbiguousNameError) as err:
-                    pp.palette(label)
+                    pp.palette(term)
                 self.assertIsInstance(err.exception, KeyError)
-                self.assertEqual(set(err.exception.ids), codes)
-                self.assertTrue(codes.issubset({b["id"] for b in pp.search(label)}))
-                for code in codes:
-                    self.assertIn(code, str(err.exception))
+                self.assertEqual(set(err.exception.ids), found)
+                self.assertEqual([pp.info(k)["id"] for k in err.exception.candidates],
+                                 list(err.exception.ids))
 
     def test_ambiguous_name_survives_serialization(self):
-        for label in ("Colibrí colirrojo", "macaw"):
+        for label in ("Flamenco", "macaw"):
             with self.subTest(label=label):
                 with self.assertRaises(pp.AmbiguousNameError) as caught:
                     pp.palette(label)

@@ -21,11 +21,19 @@ The four revised palettes have 19 changes across their seven-band scales. Positi
 | FP138 | Andean Avocet | 2–6 | 12.40 → 15.00 |
 | FP150 | Hooded Grebe | 2–6 | 12.10 → 18.07 |
 
-The other 146 palettes are unchanged. All 150 birds keep their IDs, names, keys, endpoints and accents. The feather, three palette plates and the [Green Hermit notebook](examples/PlumaPlot-First-Plot.ipynb) use the revised colors.
+The other 146 palettes are unchanged. All 150 birds keep their IDs, keys, endpoints and accents. The feather, three palette plates and the [Green Hermit notebook](examples/PlumaPlot-First-Plot.ipynb) use the revised colors.
 
 The stricter [seven-band test](benchmarks/README.md) ranks FP150, FP080 and FP138 in that order. The ranking rule and the Python API are unchanged.
 
 To reproduce the previous colors or ranking, use PlumaPlot 0.6.0.
+
+### Spanish names in Pluma
+
+The palette guide and `pp.info()` now use the same Spanish names as [Pluma](https://yeehawadvisory.com/plumaplot/) for all 150 birds. For 22 species, `pp.names()` lists a different name first. Both names still work. For example, `Mirlo cinchado` and `Zorzal pinto` select FP005.
+
+Each name returned by `pp.names()` selects one palette. Exact searches for `Tángara sietecolores` and `Colibrí colirrojo` return FP116 and FP126, respectively.
+
+Six shared names work only with `pp.search()`. They are `Azulejo`, `Flamenco`, `Guacamayo rojo`, `Guacamaya roja`, `Gallito de las rocas` and `Sietecolores`. Select a result by its full name or FP ID.
 
 ## 0.6.0 · 30 December 2026
 

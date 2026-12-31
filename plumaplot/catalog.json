@@ -2,9 +2,9 @@
   "approved_palettes_sha256": "63154c6ba519290886c9e21c351d7f269da999df7a7ec4a0cbc9abdf63d1ba4c",
   "birds": 150,
   "sha256": {
-    "_names.py": "8fed42b72ab47d61625ab7905f0cb0916da082bbda47bcdb9333a1ed41d41e2c",
-    "names.json": "3ffc952794c9cbfccb732e884db7f32ab45c1a73756a48ac4536f16b1ceff20a",
-    "colors.json": "380e7dbf1172e71e022eff96ae9ade0b231ecaad03d97cedf05db186af38f70f",
+    "_names.py": "9d97669da30abd354ff77c35c4e25dad8c8df829e2969a980cdeeb337f60a221",
+    "names.json": "24252dbb74a7287f97c944e492430d5e5408c9ee9b4bd3af83c09f6004ddd344",
+    "colors.json": "c785c128f57b8e38d74cb96923f2f092908b63b3ebfbd2d10c1f8422f40711d1",
     "balanced.json": "99a77d7bd16bad8ff6064dafeecd58f5899b6316feda599149b747c4d6eec367",
     "ranges.json": "8ed5a437e9f4262e3fc94d133ce57cfbb4ea20dcc672b77162754dbcec0cac68",
     "seven.csv": "7fb23d57498d0846314747f175cf855b0039bc1c4772fe530de5d5cfd4618691"

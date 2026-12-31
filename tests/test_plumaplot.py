@@ -36,6 +36,22 @@ class Catalog(unittest.TestCase):
             self.assertEqual(pp.names(record["id"]), tuple(record["names"]))
             self.assertEqual(pp.info(record["id"])["id"], record["id"])
 
+    def test_spanish_names(self):
+        for row in ROWS.values():
+            with self.subTest(bird=row["id"]):
+                actual = pp.info(row["id"])
+                self.assertEqual(actual["name"], row["name"])
+                self.assertEqual(pp.names(row["id"])[:2], (row["name"], row["english"]))
+        for code, title, alias in [
+            ("FP005", "Mirlo cinchado", "Zorzal pinto"),
+            ("FP076", "Barranquero andino", "Relojero Andino"),
+            ("FP105", "Barranquero coronado", "Momoto amazónico"),
+        ]:
+            with self.subTest(bird=code):
+                self.assertEqual(pp.info(alias)["name"], title)
+                self.assertEqual(pp.info(title)["id"], code)
+                self.assertEqual(pp.palette(alias), pp.palette(code))
+
     def test_reviewed_colors(self):
         self.assertEqual(len(pp.available()),150)
         stops, accents, sequences = set(),set(),set()

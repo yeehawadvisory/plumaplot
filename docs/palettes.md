@@ -1,16 +1,16 @@
 # Birds of the Americas
 
-Use the FP ID, scientific name or common name to select a palette. The seven swatches run from low to high. A separate dot marks the accent color. Each table includes the full Python keys. For regional names, try `pp.names("FP076")`.
+Use the FP ID, scientific name or common name to select a palette. The seven swatches run from low to high. A separate dot marks the accent color. Each table includes the full Python keys. Use `pp.names("FP076")` to list the names that select Barranquero andino. Capitalization and accents are optional. Use `pp.search("Flamenco")` to compare birds that share a name. Use `pp.catalog()` for the full list.
 
 [Back to PlumaPlot](../README.md) · [Name sources](../NOTICE.md)
 
 ## Find a palette on the wheel
 
-[View the full wheel](wheel.png) · [Clockwise index](wheel.csv) · [Rebuild the wheel](wheel.py)
+[Interactive wheel](https://yeehawadvisory.github.io/plumaplot/) · [Full-size image](wheel.png) · [Clockwise index](wheel.csv) · [Rebuild the wheel](wheel.py)
 
 Each spoke shows one palette, from dark at the center to light at the edge. The rim repeats the swatch with the highest chroma in OKLCH. Starting at twelve o’clock, the spokes follow the hue of that swatch clockwise. Each palette takes the same amount of space, so an angle on the wheel does not measure a color difference.
 
-Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP150`, at position 32. The [index](wheel.csv) numbers spokes and bands from one. From the project root, run `python docs/wheel.py` to rebuild the image and index from [the color records](../plumaplot/colors.json).
+Select a spoke in the [interactive wheel](https://yeehawadvisory.github.io/plumaplot/) to see the bird, seven colors and Python code. [Hooded Grebe](https://yeehawadvisory.github.io/plumaplot/#FP150) is `FP150`, at position 32. The [index](wheel.csv) numbers spokes and bands from one. From the project root, run `python docs/wheel.py` to rebuild the image and index from [the color records](../plumaplot/colors.json). In a checkout of the repository, run `python docs/explorer.py` to refresh the [interactive catalog](https://yeehawadvisory.github.io/plumaplot/palettes.json).
 
 ## FP001 to FP015
 
@@ -22,15 +22,15 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | FP002 | Anna's Hummingbird | Colibrí de Anna | *Calypte anna* | `annas_hummingbird` |
 | FP003 | Bald Eagle | Águila calva | *Haliaeetus leucocephalus* | `bald_eagle` |
 | FP004 | Canada Jay | Arrendajo canadiense | *Perisoreus canadensis* | `canada_jay` |
-| FP005 | Varied Thrush | Zorzal pinto | *Ixoreus naevius* | `varied_thrush` |
-| FP006 | Steller's Jay | Chara de Steller | *Cyanocitta stelleri* | `stellers_jay` |
+| FP005 | Varied Thrush | Mirlo cinchado | *Ixoreus naevius* | `varied_thrush` |
+| FP006 | Steller's Jay | Chara copetona | *Cyanocitta stelleri* | `stellers_jay` |
 | FP007 | Spruce Grouse | Gallo canadiense | *Canachites canadensis* | `spruce_grouse` |
 | FP008 | Ruffed Grouse | Grévol engolado | *Bonasa umbellus* | `ruffed_grouse` |
 | FP009 | Black-capped Chickadee | Carbonero cabecinegro | *Poecile atricapillus* | `black_capped_chickadee` |
-| FP010 | Black-backed Woodpecker | Pico ártico | *Picoides arcticus* | `black_backed_woodpecker` |
+| FP010 | Black-backed Woodpecker | Carpintero de lomo negro | *Picoides arcticus* | `black_backed_woodpecker` |
 | FP011 | Northern Flicker | Carpintero de pechera común | *Colaptes auratus* | `northern_flicker` |
-| FP012 | Pileated Woodpecker | Picamaderos norteamericano | *Dryocopus pileatus* | `pileated_woodpecker` |
-| FP013 | Eastern Bluebird | Azulejo oriental | *Sialia sialis* | `eastern_bluebird` |
+| FP012 | Pileated Woodpecker | Carpintero pileado | *Dryocopus pileatus* | `pileated_woodpecker` |
+| FP013 | Eastern Bluebird | Azulejo garganta canela | *Sialia sialis* | `eastern_bluebird` |
 | FP014 | Mountain Bluebird | Azulejo pálido | *Sialia currucoides* | `mountain_bluebird` |
 | FP015 | Blue Jay | Arrendajo azul | *Cyanocitta cristata* | `blue_jay` |
 
@@ -41,16 +41,16 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | ID | English | Español | Scientific name | Python key |
 | --- | --- | --- | --- | --- |
 | FP016 | Ruby-throated Hummingbird | Colibrí gorjirrubí | *Archilochus colubris* | `ruby_throated_hummingbird` |
-| FP017 | Black-chinned Hummingbird | Colibrí gorjinegro | *Archilochus alexandri* | `black_chinned_hummingbird` |
-| FP018 | Northern Cardinal | Cardenal norteño | *Cardinalis cardinalis* | `northern_cardinal` |
+| FP017 | Black-chinned Hummingbird | Colibrí barba negra | *Archilochus alexandri* | `black_chinned_hummingbird` |
+| FP018 | Northern Cardinal | Cardenal rojo | *Cardinalis cardinalis* | `northern_cardinal` |
 | FP019 | Painted Bunting | Azulillo sietecolores | *Passerina ciris* | `painted_bunting` |
 | FP020 | Indigo Bunting | Azulillo índigo | *Passerina cyanea* | `indigo_bunting` |
 | FP021 | Lazuli Bunting | Azulillo lapislázuli | *Passerina amoena* | `lazuli_bunting` |
 | FP022 | Scissor-tailed Flycatcher | Tijereta rosada | *Tyrannus forficatus* | `scissor_tailed_flycatcher` |
-| FP023 | Greater Roadrunner | Correcaminos grande | *Geococcyx californianus* | `greater_roadrunner` |
+| FP023 | Greater Roadrunner | Correcaminos norteño | *Geococcyx californianus* | `greater_roadrunner` |
 | FP024 | Green Jay | Chara verde | *Cyanocorax yncas* | `green_jay` |
 | FP025 | Golden-cheeked Warbler | Reinita caridorada | *Setophaga chrysoparia* | `golden_cheeked_warbler` |
-| FP026 | Black-capped Vireo | Vireo cabecinegro | *Vireo atricapilla* | `black_capped_vireo` |
+| FP026 | Black-capped Vireo | Vireo gorra negra | *Vireo atricapilla* | `black_capped_vireo` |
 | FP027 | Crested Caracara | Caracara crestado | *Caracara plancus* | `crested_caracara` |
 | FP028 | Red-winged Blackbird | Tordo sargento | *Agelaius phoeniceus* | `red_winged_blackbird` |
 | FP029 | American Goldfinch | Jilguero norteamericano | *Spinus tristis* | `american_goldfinch` |
@@ -62,11 +62,11 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 
 | ID | English | Español | Scientific name | Python key |
 | --- | --- | --- | --- | --- |
-| FP031 | Western Meadowlark | Pradero occidental | *Sturnella neglecta* | `western_meadowlark` |
+| FP031 | Western Meadowlark | Pradero del oeste | *Sturnella neglecta* | `western_meadowlark` |
 | FP032 | Wood Duck | Pato arcoíris | *Aix sponsa* | `wood_duck` |
 | FP033 | Wild Turkey | Pavo silvestre | *Meleagris gallopavo* | `wild_turkey` |
 | FP034 | Roseate Spoonbill | Espátula rosada | *Platalea ajaja* | `roseate_spoonbill` |
-| FP035 | Prothonotary Warbler | Reinita protonotaria | *Protonotaria citrea* | `prothonotary_warbler` |
+| FP035 | Prothonotary Warbler | Reinita cabecidorada | *Protonotaria citrea* | `prothonotary_warbler` |
 | FP036 | Calliope Hummingbird | Colibrí calíope | *Selasphorus calliope* | `calliope_hummingbird` |
 | FP037 | Broad-tailed Hummingbird | Colibrí de cola ancha | *Selasphorus platycercus* | `broad_tailed_hummingbird` |
 | FP038 | Costa's Hummingbird | Colibrí de Costa | *Calypte costae* | `costas_hummingbird` |
@@ -84,7 +84,7 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 
 | ID | English | Español | Scientific name | Python key |
 | --- | --- | --- | --- | --- |
-| FP046 | California Quail | Codorniz de California | *Callipepla californica* | `california_quail` |
+| FP046 | California Quail | Codorniz californiana | *Callipepla californica* | `california_quail` |
 | FP047 | Gambel's Quail | Codorniz de Gambel | *Callipepla gambelii* | `gambels_quail` |
 | FP048 | California Condor | Cóndor californiano | *Gymnogyps californianus* | `california_condor` |
 | FP049 | Acorn Woodpecker | Carpintero bellotero | *Melanerpes formicivorus* | `acorn_woodpecker` |
@@ -92,7 +92,7 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | FP051 | Painted Whitestart | Pavito aliblanco | *Myioborus pictus* | `painted_whitestart` |
 | FP052 | Vermilion Flycatcher | Petirrojo | *Pyrocephalus rubinus* | `vermilion_flycatcher` |
 | FP053 | Mexican Jay | Chara mexicana | *Aphelocoma wollweberi* | `mexican_jay` |
-| FP054 | Western Tanager | Tángara occidental | *Piranga ludoviciana* | `western_tanager` |
+| FP054 | Western Tanager | Piranga carirroja | *Piranga ludoviciana* | `western_tanager` |
 | FP055 | Red Warbler | Chipe rojo | *Cardellina rubra* | `red_warbler` |
 | FP056 | Bee Hummingbird | Zunzuncito | *Mellisuga helenae* | `bee_hummingbird` |
 | FP057 | Jamaican Mango | Mango jamaicano | *Anthracothorax mango* | `jamaican_mango` |
@@ -116,7 +116,7 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | FP068 | Montezuma Oropendola | Oropéndola de Moctezuma | *Psarocolius montezuma* | `montezuma_oropendola` |
 | FP069 | Lovely Cotinga | Cotinga linda | *Cotinga amabilis* | `lovely_cotinga` |
 | FP070 | Three-wattled Bellbird | Campanero de tres barbas | *Procnias tricarunculatus* | `three_wattled_bellbird` |
-| FP071 | American Flamingo | Flamenco del Caribe | *Phoenicopterus ruber* | `american_flamingo` |
+| FP071 | American Flamingo | Flamingo Americano | *Phoenicopterus ruber* | `american_flamingo` |
 | FP072 | Cuban Tody | Cartacuba | *Todus multicolor* | `cuban_tody` |
 | FP073 | Cuban Trogon | Tocororo | *Priotelus temnurus* | `cuban_trogon` |
 | FP074 | Puerto Rican Tody | San Pedrito | *Todus mexicanus* | `puerto_rican_tody` |
@@ -139,7 +139,7 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | FP084 | Sword-billed Hummingbird | Colibrí picoespada | *Ensifera ensifera* | `sword_billed_hummingbird` |
 | FP085 | Rainbow-bearded Thornbill | Picoespina arcoíris | *Chalcostigma herrani* | `rainbow_bearded_thornbill` |
 | FP086 | Velvet-purple Coronet | Colibrí sietecolores | *Boissonneaua jardini* | `velvet_purple_coronet` |
-| FP087 | Tourmaline Sunangel | Ángel de garganta turmalina | *Heliangelus exortis* | `tourmaline_sunangel` |
+| FP087 | Tourmaline Sunangel | Colibrí turmalina | *Heliangelus exortis* | `tourmaline_sunangel` |
 | FP088 | Booted Racket-tail | Colibrí de raquetas | *Ocreatus underwoodii* | `booted_racket_tail` |
 | FP089 | Indigo-capped Hummingbird | Amazilia frentiazul | *Saucerottia cyanifrons* | `indigo_capped_hummingbird` |
 | FP090 | Buffy Helmetcrest | Chivito de páramo | *Oxypogon stuebelii* | `buffy_helmetcrest` |
@@ -161,10 +161,10 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | FP099 | Toucan Barbet | Compás | *Semnornis ramphastinus* | `toucan_barbet` |
 | FP100 | Cauca Guan | Pava caucana | *Penelope perspicax* | `cauca_guan` |
 | FP101 | Gold-ringed Tanager | Tángara del Tatamá | *Bangsia aureocincta* | `gold_ringed_tanager` |
-| FP102 | Black-and-gold Tanager | Tángara negrigualda | *Bangsia melanochlamys* | `black_and_gold_tanager` |
+| FP102 | Black-and-gold Tanager | Tángara aurinegra | *Bangsia melanochlamys* | `black_and_gold_tanager` |
 | FP103 | Blue-winged Mountain Tanager | Tángara aliazul | *Anisognathus somptuosus* | `blue_winged_mountain_tanager` |
-| FP104 | Southern Emerald Toucanet | Tucanete gorjiblanco | *Aulacorhynchus albivitta* | `southern_emerald_toucanet` |
-| FP105 | Amazonian Motmot | Momoto amazónico | *Momotus momota* | `amazonian_motmot` |
+| FP104 | Southern Emerald Toucanet | Tucancito esmeralda | *Aulacorhynchus albivitta* | `southern_emerald_toucanet` |
+| FP105 | Amazonian Motmot | Barranquero coronado | *Momotus momota* | `amazonian_motmot` |
 
 ## FP106 to FP120
 
@@ -173,12 +173,12 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | ID | English | Español | Scientific name | Python key |
 | --- | --- | --- | --- | --- |
 | FP106 | Blue-and-yellow Macaw | Guacamaya azul y amarilla | *Ara ararauna* | `blue_and_yellow_macaw` |
-| FP107 | Hyacinth Macaw | Guacamaya jacinto | *Anodorhynchus hyacinthinus* | `hyacinth_macaw` |
+| FP107 | Hyacinth Macaw | Guacamaya Azul | *Anodorhynchus hyacinthinus* | `hyacinth_macaw` |
 | FP108 | Red-and-green Macaw | Guacamaya aliverde | *Ara chloropterus* | `red_and_green_macaw` |
 | FP109 | Blue-throated Macaw | Paraba barba azul | *Ara glaucogularis* | `blue_throated_macaw` |
 | FP110 | Toco Toucan | Tucán toco | *Ramphastos toco* | `toco_toucan` |
-| FP111 | Channel-billed Toucan | Tucán vitelino | *Ramphastos vitellinus* | `channel_billed_toucan` |
-| FP112 | Guianan Cock-of-the-rock | Gallito de las rocas guayanés | *Rupicola rupicola* | `guianan_cock_of_the_rock` |
+| FP111 | Channel-billed Toucan | Tucán Pechiblanco | *Ramphastos vitellinus* | `channel_billed_toucan` |
+| FP112 | Guianan Cock-of-the-rock | Gallito de roca guayanés | *Rupicola rupicola* | `guianan_cock_of_the_rock` |
 | FP113 | Spangled Cotinga | Cotinga celeste | *Cotinga cayana* | `spangled_cotinga` |
 | FP114 | Pompadour Cotinga | Cotinga pompadour | *Xipholena punicea* | `pompadour_cotinga` |
 | FP115 | Paradise Tanager | Tángara del paraíso | *Tangara chilensis* | `paradise_tanager` |
@@ -202,7 +202,7 @@ Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP15
 | FP126 | Brazilian Ruby | Colibrí colirrojo | *Heliodoxa rubricauda* | `brazilian_ruby` |
 | FP127 | Swallow-tailed Hummingbird | Colibrí golondrina | *Eupetomena macroura* | `swallow_tailed_hummingbird` |
 | FP128 | Frilled Coquette | Coqueta magnífica | *Lophornis magnificus* | `frilled_coquette` |
-| FP129 | Wire-tailed Manakin | Saltarín uirapuru | *Pipra filicauda* | `wire_tailed_manakin` |
+| FP129 | Wire-tailed Manakin | Saltarín cola de alambre | *Pipra filicauda* | `wire_tailed_manakin` |
 | FP130 | Blue Manakin | Saltarín azul | *Chiroxiphia caudata* | `blue_manakin` |
 | FP131 | Marvelous Spatuletail | Colibrí cola de espátula | *Loddigesia mirabilis* | `marvelous_spatuletail` |
 | FP132 | Chilean Woodstar | Picaflor de Arica | *Eulidia yarrellii* | `chilean_woodstar` |

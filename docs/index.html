@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 150 Matplotlib palettes inspired by birds of the Americas. Search by English, Spanish or scientific name and copy seven hex colors or Python code.">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>PlumaPlot · Bird palettes for Matplotlib</title>
+  <link rel="icon" type="image/svg+xml" href="feather.svg">
+  <link rel="stylesheet" href="explorer.css">
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/yeehawadvisory/plumaplot" aria-label="PlumaPlot on GitHub">
+      <img src="feather.svg" alt="" width="38" height="38">PlumaPlot
+    </a>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="query" type="text" role="combobox" aria-label="Search by ID or English, Spanish or scientific name"
+        aria-controls="results" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false"
+        placeholder="Search by bird name or ID" enterkeyhint="search" disabled>
+      <button id="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div id="menu" hidden>
+        <p id="count" role="status"></p>
+        <div id="results" role="listbox" aria-label="Matching birds"></div>
+      </div>
+    </div>
+    <a class="install" href="https://github.com/yeehawadvisory/plumaplot#try-a-palette">
+      Install PlumaPlot <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg>
+    </a>
+  </header>
+  <div class="fallback" id="loading">
+    <p>Loading the color wheel…</p>
+    <noscript>Turn on JavaScript to use the wheel or browse the illustrated color tables.</noscript>
+    <p><a href="https://github.com/yeehawadvisory/plumaplot/blob/main/docs/palettes.md">Browse all palettes on GitHub</a></p>
+  </div>
+  <main id="explorer" hidden>
+    <section class="chooser" aria-labelledby="title">
+      <h1 id="title">Choose a palette by color</h1>
+      <p id="help">Pick a spoke or use the arrows to browse <span id="total"></span> birds.</p>
+      <div class="wheel-wrap">
+        <svg id="wheel" viewBox="-330 -330 660 660" role="slider" tabindex="0" aria-valuemin="1"
+          aria-label="Palette on the color wheel" aria-describedby="help">
+          <g id="spokes"></g>
+          <g id="marker" aria-hidden="true"></g>
+        </svg>
+        <div class="hub">
+          <span id="code"></span>
+          <div>
+            <button id="prev" aria-label="Previous palette" title="Previous palette">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+            </button>
+            <button id="next" aria-label="Next palette" title="Next palette">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="plate" aria-labelledby="bird">
+      <div class="identity">
+        <a id="illustration" href="https://yeehawadvisory.com/plumaplot/">
+          <img id="art" alt="" referrerpolicy="no-referrer">
+          <span id="missing" hidden>View in Pluma ↗</span>
+        </a>
+        <div class="description">
+          <h2 id="bird" aria-live="polite" aria-atomic="true"></h2>
+          <p id="spanish" lang="es"></p>
+          <p><i id="scientific"></i></p>
+          <a id="guide" href="https://yeehawadvisory.com/plumaplot/">View in Pluma ↗</a>
+        </div>
+      </div>
+      <div class="label-row">
+        <h3>Seven colors</h3>
+        <button class="copy" id="copy-colors">Copy all</button>
+      </div>
+      <div id="swatches" role="group" aria-label="Copy a hex color"></div>
+      <div class="python">
+        <div class="label-row">
+          <h3>Python</h3>
+          <button class="copy" id="copy-code">Copy code</button>
+        </div>
+        <pre><code><b>import</b> plumaplot <b>as</b> pp
+cmap = pp.cmap(<span id="argument"></span>, n=<span>7</span>)</code></pre>
+      </div>
+      <div class="links">
+        <button id="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m8 11-2 2a4.25 4.25 0 0 0 6 6l3-3m1-3 2-2a4.25 4.25 0 0 0-6-6L9 8m-1 8 8-8"/>
+          </svg>Copy palette link
+        </button>
+        <a href="https://github.com/yeehawadvisory/plumaplot#try-a-palette">Python examples ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div>© Federico Rubiano · <a href="https://github.com/yeehawadvisory/plumaplot/blob/main/NOTICE.md">Palette credits</a> · <a href="https://github.com/yeehawadvisory/plumaplot">GitHub</a></div>
+    <div id="credit"></div>
+  </footer>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog id="manual">
+    <p>Select the text and copy it.</p>
+    <textarea readonly aria-label="Text to copy"></textarea>
+    <button id="close">Close</button>
+  </dialog>
+</body>
+</html>
