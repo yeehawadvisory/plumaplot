@@ -6,7 +6,7 @@ Each notebook contains its input table. Once you have installed PlumaPlot and a 
 
 [U.S. Energy Information Administration, Form EIA-930, Hourly Electric Grid Monitor](https://www.eia.gov/electricity/930-content/about.html) · [EIA reuse terms](https://www.eia.gov/about/copyrights_reuse.php)
 
-[ercot.csv](ercot.csv) summarizes all 8,784 reported hours for ERCO, the ERCOT balancing area covering much of Texas. For each month and local hour, divide `sum_mw` by `observations` and then by 1,000 to obtain the mean demand in gigawatts. Each outline marks the largest hourly mean for that month, calculated before rounding. August’s highest hourly mean was 80.48 GW at 4 p.m. The highest individual hour began at 5 p.m. on August 20 and averaged 85.544 GW.
+[ercot.csv](ercot.csv) summarizes all 8,784 reported hours for the grid managed by the Electric Reliability Council of Texas (ERCOT). The EIA balancing authority code is `ERCO`. For each month and local hour, divide `sum_mw` by `observations` and then by 1,000 to obtain the mean demand in gigawatts. Each outline marks the largest hourly mean for that month, calculated before rounding. August’s highest hourly mean was 80.48 GW at 4 p.m. The highest individual hour began at 5 p.m. on August 20 and averaged 85.544 GW.
 
 For each month, compare the 24 means at full precision. Count the number of months won by each clock hour. The hour beginning at 4 p.m. Central leads seven times, from May through November. The hour beginning at 5 p.m. leads twice. The hours beginning at 7 a.m., 6 p.m. and 7 p.m. each lead once. There are no ties.
 
