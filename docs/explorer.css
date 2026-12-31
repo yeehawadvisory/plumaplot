@@ -67,7 +67,7 @@ h1 { font: normal clamp(28px, 3.8svh, 40px)/1.1 var(--book); letter-spacing: -.0
 #spokes, #marker { pointer-events: none; }
 #illustration {
   position: absolute;
-  inset: 22.73%;
+  inset: calc(50% - var(--center-radius));
   border-radius: 50%;
   overflow: hidden;
   --position: 0%;
