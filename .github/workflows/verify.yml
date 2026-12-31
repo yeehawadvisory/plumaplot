@@ -1,0 +1,98 @@
+name: Package checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      from_release:
+        required: true
+        type: boolean
+    outputs:
+      checksum:
+        value: ${{ jobs.build.outputs.checksum }}
+
+permissions:
+  contents: read
+
+env:
+  MPLBACKEND: Agg
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  build:
+    name: Check data and stage packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      checksum: ${{ steps.stage.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          micromamba-version: 2.10.0-1
+          environment-name: pluma
+          init-shell: none
+          condarc: |
+            channels: [conda-forge]
+            add_pip_as_python_dependency: false
+          create-args: >-
+            python=3.13 numpy matplotlib-base setuptools>=77 conda-package-handling>=2.6 twine
+      - name: Run source tests and reproduce benchmark results
+        run: |
+          micromamba run -n pluma python -B -m unittest discover -s tests
+          micromamba run -n pluma python -B benchmarks/study.py
+      - name: Stage and compare wheel, source and Conda contents
+        id: stage
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+          FROM_RELEASE: ${{ inputs.from_release }}
+        run: |
+          micromamba run -n pluma python -IB .github/scripts/stage.py
+          micromamba run -n pluma python -I -m twine check --strict dist/*.whl dist/*.tar.gz
+          echo "checksum=$(sha256sum dist/SHA256SUMS.txt | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          cat dist/SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  test:
+    name: Test distributions on ${{ matrix.os }}
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distributions
+          path: dist
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          micromamba-version: 2.10.0-1
+          environment-name: pluma
+          init-shell: none
+          condarc: |
+            channels: [conda-forge]
+            add_pip_as_python_dependency: false
+          create-args: python=3.13 numpy matplotlib-base
+      - name: Test the wheel and the installed Conda package outside the checkout
+        env:
+          CHECKSUM: ${{ needs.build.outputs.checksum }}
+        run: micromamba run -n pluma python -IB .github/scripts/test_packages.py
