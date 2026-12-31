@@ -70,13 +70,25 @@ h1 { font: normal clamp(28px, 3.8svh, 40px)/1.1 var(--book); letter-spacing: -.0
   inset: 22.73%;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--paper);
+  --position: 0%;
+  background-color: #fbfaf6;
+  background-image:
+    radial-gradient(closest-side, #fffdf8 8%, #fffdf8ed 34%, #fffdf89c 64%, #fffdf82e 90%, #fffdf808),
+    url("habitats.svg");
+  background-position: center, var(--position) center;
+  background-size: 100% 100%, 500% 100%;
+  background-repeat: no-repeat;
+  forced-color-adjust: none;
   isolation: isolate;
   user-select: none;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
+#illustration[data-habitat="lake"] { --position: 25%; }
+#illustration[data-habitat="wetland"] { --position: 50%; }
+#illustration[data-habitat="grassland"] { --position: 75%; }
+#illustration[data-habitat="coast"] { --position: 100%; }
 #portrait { display: contents; }
 #art {
   display: block;
@@ -91,10 +103,12 @@ h1 { font: normal clamp(28px, 3.8svh, 40px)/1.1 var(--book); letter-spacing: -.0
 #art[data-bird="FP013"] { clip-path: polygon(0 0, 54% 0, 54% 11%, 100% 11%, 100% 100%, 0 100%); }
 #art[data-bird="FP022"] { clip-path: inset(5% 0 0); }
 #art[data-bird="FP024"] { clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%, 0 49%, 9% 49%); }
+#art[data-bird="FP027"] { clip-path: polygon(0 3%, 20% 3%, 20% 0, 100% 0, 100% 100%, 0 100%); }
+#art[data-bird="FP088"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 93%, 0 93%); }
 #art[data-bird="FP055"], #art[data-bird="FP067"], #art[data-bird="FP115"],
 #art[data-bird="FP129"], #art[data-bird="FP141"] { clip-path: polygon(0 0, 69% 0, 69% 42%, 100% 42%, 100% 100%, 0 100%); }
 #art[data-bird="FP057"] { clip-path: polygon(0 0, 100% 0, 100% 90%, 60% 90%, 60% 100%, 0 100%); }
-#missing { text-align: center; font-size: 13px; color: var(--muted); }
+#missing { text-align: center; font-size: 13px; color: #405558; background-color: #fffdf8ec; padding: 3px 6px; border-radius: 4px; }
 h2 { font: normal clamp(28px, 3.6svh, 38px)/1.1 var(--book); letter-spacing: -.025em; margin: 1px 0 4px; text-wrap: balance; }
 .description p { font: 18px/1.35 var(--book); color: var(--muted); }
 #scientific::before { content: "· "; font-style: normal; }
@@ -174,6 +188,26 @@ textarea { display: block; width: 100%; margin: 15px 0; min-height: 5em; font: 1
   .description p { font-size: 15px; }
   .python code { font-size: 13px; }
   .links { font-size: 12px; gap: 3px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #10191c;
+    --ink: #f4f1e8;
+    --teal: #8dd8c2;
+    --muted: #b9c9cb;
+    --border: #35464b;
+  }
+  :focus-visible { outline-color: #99d7ff; }
+  #query, #menu, dialog, textarea { background: #19282c; }
+  #query { border-color: #617376; }
+  [role="option"] { border-color: var(--border); }
+  [role="option"]:hover, [aria-selected="true"] { background: #284740; }
+  #marker path:last-child { fill: var(--ink); }
+  .chip span { border-color: #eceeee40; }
+  #notice:not(:empty), #close { color: var(--paper); }
+  .python { background: #172c3c; }
+  #illustration { box-shadow: inset 0 0 0 1px #ffffff3b; }
 }
 @media (forced-colors: active) {
   #wheel, .chip span, [role="option"] i { forced-color-adjust: none; }
