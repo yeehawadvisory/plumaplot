@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 300" width="1500" height="300">
+  <defs>
+    <linearGradient id="canopy" x2="0" y2="1">
+      <stop stop-color="#a6ccc5"/><stop offset=".43" stop-color="#e7eed4"/>
+      <stop offset=".74" stop-color="#c8dbae"/><stop offset="1" stop-color="#76a698"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a5d0df"/><stop offset=".35" stop-color="#e1eff0"/>
+      <stop offset=".6" stop-color="#ffefcf"/><stop offset="1" stop-color="#fcf4dd"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".12" y2="1">
+      <stop stop-color="#68aeb9"/><stop offset=".6" stop-color="#bbdcd3"/><stop offset="1" stop-color="#fcf4d9"/>
+    </linearGradient>
+    <linearGradient id="beach" x2="0" y2="1">
+      <stop stop-color="#f9ead4"/><stop offset="1" stop-color="#e4b685"/>
+    </linearGradient>
+    <linearGradient id="hills" x2=".4" y2="1">
+      <stop stop-color="#a3bb8b"/><stop offset="1" stop-color="#597e70"/>
+    </linearGradient>
+    <linearGradient id="field" x2=".08" y2="1">
+      <stop stop-color="#efd799"/><stop offset="1" stop-color="#c19751"/>
+    </linearGradient>
+    <linearGradient id="ocean" x2=".15" y2="1">
+      <stop stop-color="#518699"/><stop offset=".48" stop-color="#5da7ad"/><stop offset="1" stop-color="#bddfce"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M0 0Q6-28 32-37Q44-41 51-52Q50-20 32-9Q22-1 0 0"/>
+      <path d="M0 0Q34-20 51-52Q50-20 32-9Q22-1 0 0" fill="#f7f4c5" opacity=".22"/>
+      <path d="M0 0Q30-19 46-44M14-10L16-21M24-19L28-31M16-12L28-13M29-25L38-25" fill="none" stroke="#fffbdd" opacity=".59" stroke-width="1"/>
+    </g>
+    <g id="bough">
+      <path fill="none" stroke-width="2.2" stroke="currentColor" d="M-6 112Q38 56 35-14"/>
+      <use xlink:href="#leaf" transform="translate(8 92) rotate(11) scale(.87)"/>
+      <use xlink:href="#leaf" transform="translate(13 85) scale(-.7 .8) rotate(28)"/>
+      <use xlink:href="#leaf" transform="translate(24 60) rotate(21) scale(.79)"/>
+      <use xlink:href="#leaf" transform="translate(27 51) scale(-.74 .86) rotate(-3)"/>
+      <use xlink:href="#leaf" transform="translate(32 34) rotate(9) scale(.6)"/>
+      <use xlink:href="#leaf" transform="translate(35 13) scale(-.56 .63) rotate(-18)"/>
+      <use xlink:href="#leaf" transform="translate(35 -6) rotate(-29) scale(.54)"/>
+    </g>
+    <path id="cloud" fill="#fffef2" d="M0 0Q11-4 24-4Q33-13 49-10Q60-26 76-22Q87-21 91-12Q102-14 114-4Q133-5 147 0Q50 3 0 0"/>
+    <g id="ripples" fill="none" stroke="#f6fff7" stroke-linecap="round">
+      <path stroke-width="2" d="M0 0L43-.3M8 12H22M34 7H65M65 16H80M91 8H109"/>
+      <path d="M22 3H37M62 1H103M6 20H52M87 14H123M42 14H55"/>
+    </g>
+    <g id="grass">
+      <path d="M0 0Q-1-52-24-95Q-4-50 0 0M3 0Q3-47 23-74Q1-51 0 0M-2 0Q-4-24-30-55Q-9-36-5 0M6 0Q7-40 36-59Q4-43 1 0M-3 0Q-20-34-39-35L-35-36Q-11-33 0 0M0 0Q-7-74 3-118Q-3-63 4 0M6 0Q15-25 35-39Q17-32 3 0"/>
+    </g>
+    <g id="rush">
+      <path d="M0 0Q12-65 8-120" fill="none" stroke="#7a9258" stroke-width="2"/>
+      <path d="M7-150L9-108" stroke="#8a7243" stroke-width="1.3"/>
+      <path d="M7-139L8-113" stroke="#9a6b45" stroke-width="6" stroke-linecap="round"/>
+      <path d="M6-137L7-122" stroke="#f3c57d" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="seed">
+      <path d="M0 0Q-5-41 9-100" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5-79Q-3-83-1-94Q8-86 5-79Q9-90 17-90Q13-77 5-79M7-90Q-1-102 4-109Q11-100 7-90Q14-101 20-101Q15-89 7-90M9-101Q7-113 15-118Q16-108 9-101"/>
+    </g>
+  </defs>
+  <svg width="300" height="300" overflow="hidden">
+    <rect width="300" height="300" fill="url(#canopy)"/>
+    <circle cx="193" cy="87" r="76" fill="#fffbdc" opacity=".44"/>
+    <path fill="#a2c6ad" d="M0 84Q35 91 73 126L126 160Q163 169 207 139Q280 97 300 106V255H0Z"/>
+    <path fill="#74a792" opacity=".7" d="M0 111Q42 116 83 166T166 188Q210 165 244 157T300 117V300H0Z"/>
+    <g opacity=".5" fill="#588f76" color="#588f76">
+      <use xlink:href="#bough" transform="translate(39 121) rotate(-16) scale(.88)"/>
+      <use xlink:href="#bough" transform="translate(273 144) scale(-1 1) rotate(-27)"/>
+      <use xlink:href="#bough" transform="translate(165 278) rotate(-56) scale(.9)"/>
+    </g>
+    <path fill="#487f6b" opacity=".35" d="M0 0H135Q90 6 72 38T0 130ZM300 0H200Q271 17 300 147Z"/>
+    <g color="#316957" fill="#4f8a63">
+      <path d="M0 91Q26 39 66 26Q113 9 141-8M300 114Q262 42 225 31T155-26" fill="none" stroke="currentColor" stroke-width="3"/>
+      <use xlink:href="#leaf" transform="translate(20 60) rotate(119) scale(.88 1.09)"/>
+      <use xlink:href="#leaf" transform="translate(37 44) rotate(143) scale(.7)"/>
+      <use xlink:href="#leaf" transform="translate(51 33) rotate(93) scale(.71 1.08)"/>
+      <use xlink:href="#leaf" transform="translate(81 21) rotate(135) scale(.56 .72)"/>
+      <use xlink:href="#leaf" transform="translate(106 10) rotate(166) scale(.48)"/>
+      <use xlink:href="#leaf" transform="translate(249 44) rotate(173) scale(.93 .83)"/>
+      <use xlink:href="#leaf" transform="translate(220 28) rotate(146) scale(.55 .47)"/>
+      <use xlink:href="#leaf" transform="translate(258 53) rotate(119) scale(.69)"/>
+      <use xlink:href="#leaf" transform="translate(283 83) rotate(166) scale(.9)"/>
+      <use xlink:href="#bough" transform="translate(1 174) rotate(4) scale(1.35)"/>
+      <use xlink:href="#bough" transform="translate(280 154) scale(-.98 1.06) rotate(4)"/>
+    </g>
+    <g color="#2c6556" fill="#336d60">
+      <use xlink:href="#bough" transform="translate(50 247) rotate(17) scale(1.32)"/>
+      <use xlink:href="#bough" transform="translate(252 225) scale(-1 1) rotate(22) scale(1.17)"/>
+    </g>
+    <g color="#769346" fill="#8bae5b">
+      <use xlink:href="#bough" transform="translate(46 251) rotate(52) scale(1.04)"/>
+      <use xlink:href="#bough" transform="translate(270 257) scale(-1 1) rotate(61) scale(1.08)"/>
+      <use xlink:href="#leaf" transform="translate(76 21) rotate(82) scale(.45)"/>
+      <use xlink:href="#leaf" transform="translate(265 66) rotate(157) scale(.83)"/>
+    </g>
+  </svg>
+  <svg x="300" width="300" height="300" overflow="hidden">
+    <rect width="300" height="300" fill="url(#sky)"/>
+    <use xlink:href="#cloud" transform="translate(-25 60) scale(.93)" opacity=".7"/>
+    <use xlink:href="#cloud" transform="translate(204 76) scale(.86)" opacity=".78"/>
+    <path d="M0 100L48 90L72 105L110 84L145 117L177 97L190 108L209 87L222 91L241 72L248 82L260 83L287 107L300 93V193H0Z" fill="#a5a6b5"/>
+    <path d="M0 111L47 86L69 100L111 121L137 122L154 132L202 106L241 72L229 98L219 101L207 131L300 109V186H0Z" fill="#b9b0c1"/>
+    <path d="M212 98L241 72L248 82L260 83L278 99L252 90L246 92L240 85L227 96L232 86Z" fill="#f8f6ed"/>
+    <path d="M0 83L24 100L56 105L95 123L143 140L190 125L213 125L264 105L300 78V168H0Z" fill="#bb8e7c"/>
+    <path d="M0 112L38 114L83 132L130 145L200 144L233 131L270 122L300 96V154H0Z" fill="#e1af80"/>
+    <path d="M0 139L40 132L61 141L138 151L253 139L300 121V161H0Z" fill="#eec998"/>
+    <path d="M0 153Q105 148 169 150L300 144V166H0Z" fill="#fffce9"/>
+    <path d="M0 156L131 153L300 149V265H0Z" fill="url(#water)"/>
+    <g opacity=".88">
+      <use xlink:href="#ripples" x="-9" y="165"/>
+      <use xlink:href="#ripples" x="210" y="161"/>
+      <use xlink:href="#ripples" x="13" y="198"/>
+      <use xlink:href="#ripples" x="174" y="203"/>
+    </g>
+    <path fill="#fffdec" d="M0 199Q56 215 88 225Q137 241 182 232T300 190V300H0Z"/>
+    <path fill="url(#beach)" d="M0 203Q53 218 92 232Q147 244 191 234T300 195V300H0Z"/>
+    <path fill="#dea979" opacity=".65" d="M0 211Q31 247 160 279Q195 284 300 250V300H0Z"/>
+    <g fill="#af806a" opacity=".65">
+      <path d="M27 226L39 219L52 222L57 228ZM52 232L59 227L67 231ZM245 224L254 218L262 220L265 224ZM228 246L235 240L245 242L250 247Z"/>
+      <ellipse cx="223" cy="239" rx="5" ry="1.7"/><ellipse cx="69" cy="248" rx="6" ry="2"/>
+    </g>
+  </svg>
+  <svg x="600" width="300" height="300" overflow="hidden">
+    <rect width="300" height="300" fill="url(#sky)"/>
+    <use xlink:href="#cloud" transform="translate(75 53) scale(1.34)" opacity=".6"/>
+    <path fill="#a4c4b5" d="M0 116Q37 119 73 143Q132 165 187 141T300 100V175H0Z"/>
+    <path fill="url(#hills)" d="M0 121Q25 111 40 129Q50 119 75 147Q122 156 197 143Q217 126 238 130Q251 110 283 118Q299 102 300 100V172H0Z"/>
+    <path fill="#cdcf88" d="M0 147Q30 138 62 150T134 152T300 131V163H0Z"/>
+    <path fill="url(#water)" d="M0 153L107 156L300 148V300H0Z"/>
+    <use xlink:href="#ripples" x="27" y="174"/><use xlink:href="#ripples" x="185" y="170"/>
+    <use xlink:href="#ripples" x="0" y="222"/><use xlink:href="#ripples" x="180" y="249"/>
+    <g fill="#879b51" opacity=".67">
+      <use xlink:href="#grass" transform="translate(27 170) scale(.8 .94)"/>
+      <use xlink:href="#grass" transform="translate(58 163) scale(.69 .55)"/>
+      <use xlink:href="#grass" transform="translate(79 161) scale(.47 .49)"/>
+      <use xlink:href="#grass" transform="translate(238 160) scale(.7 .55)"/>
+      <use xlink:href="#grass" transform="translate(270 151) scale(-.8 .67)"/>
+    </g>
+    <path fill="#5c9c96" d="M0 189L126 188L67 191L107 193L18 197L0 196ZM208 210L300 204V217L279 218L248 215L286 215Z"/>
+    <g fill="#4e805b">
+      <use xlink:href="#rush" transform="translate(37 227) rotate(-6) scale(1.1)"/>
+      <use xlink:href="#rush" transform="translate(56 219) rotate(6) scale(.9)"/>
+      <use xlink:href="#rush" transform="translate(263 239) rotate(-13)"/>
+      <use xlink:href="#rush" transform="translate(262 240) rotate(3) scale(1.25)"/>
+      <use xlink:href="#grass" transform="translate(40 229) scale(1.08 1.11)"/>
+      <use xlink:href="#grass" transform="translate(68 232) scale(1.03 .75)"/>
+      <use xlink:href="#grass" transform="translate(260 241) scale(-1 1.22)"/>
+      <use xlink:href="#grass" transform="translate(280 238) scale(.91 1.42)"/>
+    </g>
+    <g fill="#668d56">
+      <path d="M0 238Q33 208 78 234L54 236Q111 234 93 247L0 245ZM205 252Q205 240 239 245L237 241Q265 233 300 237V259Z"/>
+      <ellipse cx="97" cy="269" rx="24" ry="6"/><ellipse cx="183" cy="281" rx="21" ry="6"/>
+      <ellipse cx="222" cy="261" rx="16" ry="4"/><ellipse cx="95" cy="226" rx="12" ry="3"/>
+    </g>
+    <use xlink:href="#grass" transform="translate(66 284) scale(1.1 .66)" fill="#82a757"/>
+    <use xlink:href="#grass" transform="translate(237 290) scale(-1 .69)" fill="#76994e"/>
+  </svg>
+  <svg x="900" width="300" height="300" overflow="hidden">
+    <rect width="300" height="300" fill="url(#sky)"/>
+    <circle cx="209" cy="63" r="20" fill="#fff7cb"/>
+    <use xlink:href="#cloud" transform="translate(6 79) scale(.91)" opacity=".75"/>
+    <use xlink:href="#cloud" transform="translate(156 53) scale(.86)" opacity=".56"/>
+    <path fill="#c8b1a2" d="M0 124L30 102L66 120L113 132L204 125L236 107L261 119L300 94V193H0Z"/>
+    <path fill="#949e84" d="M0 107Q79 140 87 142T201 144Q259 124 300 121V209H0Z"/>
+    <path fill="#cdb965" d="M0 135Q98 167 180 153T300 139V196H0Z"/>
+    <path fill="url(#field)" d="M0 195Q98 169 137 173T300 156V300H0Z"/>
+    <path fill="#ac8840" d="M0 154Q107 171 156 197Q95 175 0 184ZM300 178Q222 187 161 213L300 190Z"/>
+    <path fill="#eed390" d="M0 250Q85 203 140 232L213 248Q126 225 97 260L0 275Z"/>
+    <g fill="#948447">
+      <use xlink:href="#grass" transform="translate(6 189) scale(.9 .71)"/>
+      <use xlink:href="#grass" transform="translate(51 180) scale(.82 .38)"/>
+      <use xlink:href="#grass" transform="translate(248 175) scale(-.85 .42)"/>
+      <use xlink:href="#grass" transform="translate(286 167) scale(-.75 .38)"/>
+    </g>
+    <g fill="#917338" color="#9d813c">
+      <use xlink:href="#seed" transform="translate(25 234) rotate(-12) scale(1.3)"/>
+      <use xlink:href="#seed" transform="translate(37 244) rotate(3) scale(1.07)"/>
+      <use xlink:href="#seed" transform="translate(66 270) rotate(8) scale(.88)"/>
+      <use xlink:href="#seed" transform="translate(267 237) rotate(-17) scale(1.17)"/>
+      <use xlink:href="#seed" transform="translate(260 233) rotate(4) scale(1.3)"/>
+      <use xlink:href="#seed" transform="translate(225 290) rotate(-12) scale(.8)"/>
+    </g>
+    <g fill="#71753d">
+      <use xlink:href="#grass" transform="translate(37 257) scale(1.1 .82)"/>
+      <use xlink:href="#grass" transform="translate(64 270) scale(1.1 .98)"/>
+      <use xlink:href="#grass" transform="translate(89 290) scale(.7 .57)"/>
+      <use xlink:href="#grass" transform="translate(226 277) scale(-.86 .69)"/>
+      <use xlink:href="#grass" transform="translate(261 265) scale(1.1 .83)"/>
+      <use xlink:href="#grass" transform="translate(282 225) scale(-1 1)"/>
+    </g>
+  </svg>
+  <svg x="1200" width="300" height="300" overflow="hidden">
+    <rect width="300" height="300" fill="url(#sky)"/>
+    <use xlink:href="#cloud" transform="translate(-8 97) scale(1.15)" opacity=".79"/>
+    <use xlink:href="#cloud" transform="translate(151 66) scale(.85)" opacity=".74"/>
+    <path fill="#8eadb1" d="M0 107L28 110L62 126L72 135L130 151L0 157ZM174 149L211 139L244 124L273 95L300 99V168L199 156Z"/>
+    <rect y="151" width="300" height="149" fill="url(#ocean)"/>
+    <path fill="#547282" d="M0 107L18 98L23 107L26 142L42 151L57 167L0 171ZM228 173L249 152L256 119L271 108L274 115L280 101L300 93V179Z"/>
+    <path fill="#8d8c85" d="M0 107L17 98L6 129L20 149L0 160ZM236 164L252 147L257 119L271 108L266 145L259 150L253 163ZM275 147L281 100L300 94L287 130Z"/>
+    <g opacity=".73">
+      <use xlink:href="#ripples" x="22" y="171"/>
+      <use xlink:href="#ripples" x="164" y="167"/>
+      <use xlink:href="#ripples" x="210" y="194"/>
+    </g>
+    <path fill="#e7f8ea" d="M0 182Q56 192 100 212L57 200L32 199L42 204Q14 198 0 202ZM300 191Q227 211 203 229Q253 209 265 210L254 215L291 211L300 220ZM40 238L140 255L99 255ZM224 234L185 241L242 228Z"/>
+    <path fill="#435c68" d="M0 186L39 206L56 219L65 216L76 220L101 256L55 253L0 264ZM191 285L239 257L245 243L268 233L273 222L300 206V300H145Z"/>
+    <path fill="#948d84" d="M0 186L39 206L56 219L28 212L47 230L65 216L76 220L98 254L68 233L45 241L0 238ZM217 277L249 249L254 257L279 239L300 236V259L256 266Z"/>
+    <path fill="#c5ab8c" d="M51 270L75 253L85 232L113 218L148 219L174 228L188 241L232 264L219 300H72Z"/>
+    <path fill="#766f66" d="M53 278L91 255L115 235L105 258L142 249L177 231L216 263L239 291L161 300H71Z"/>
+  </svg>
+</svg>
