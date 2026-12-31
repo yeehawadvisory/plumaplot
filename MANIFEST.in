@@ -1,0 +1,11 @@
+include CHANGELOG.md
+include benchmarks/README.md benchmarks/study.py benchmarks/vision.py
+include conda/README.md conda/build.py
+include docs/palettes.md docs/feather.svg
+include docs/wheel.png docs/wheel.py docs/wheel.csv
+include docs/plate-01.svg docs/plate-02.svg docs/plate-03.svg docs/plate-04.svg docs/plate-05.svg
+include docs/plate-06.svg docs/plate-07.svg docs/plate-08.svg docs/plate-09.svg docs/plate-10.svg
+include examples/PlumaPlot-First-Plot.ipynb examples/PlumaPlot-Green-Hermit.png
+include examples/PlumaPlot-Colonies.ipynb examples/PlumaPlot-Colonies.png
+include examples/PlumaPlot-Texas.ipynb examples/PlumaPlot-Texas.png examples/PlumaPlot-Texas-mobile.png
+include examples/data/terns.csv examples/data/ercot.csv examples/data/SOURCES.md examples/data/rebuild_grid.py

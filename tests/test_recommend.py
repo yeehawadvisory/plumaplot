@@ -10,7 +10,7 @@ class Recommendations(unittest.TestCase):
     def test_measured_heatmaps_only(self):
         rows = pp.recommend(limit=1000)
         self.assertEqual(rows[:5], pp.recommend())
-        self.assertEqual([r["id"] for r in rows[:2]], ["FP080", "FP062"])
+        self.assertEqual([r["id"] for r in rows[:2]], ["FP150", "FP080"])
         self.assertNotIn("FP061", {r["id"] for r in rows})  # Large gap, two lightness drops.
         self.assertEqual(rows, sorted(rows, key=lambda r: (-r["min_gap"], r["max_cv_pct"], r["id"])))
         self.assertEqual(json.loads(json.dumps(rows, allow_nan=False)), rows)
@@ -22,8 +22,8 @@ class Recommendations(unittest.TestCase):
 
     def test_strict_mode_reports_the_benchmark_with_limits(self):
         rows = pp.recommend(plot="heatmap", colors=7, colorblind_safe=True)
-        self.assertEqual([r["id"] for r in rows], ["FP080", "FP138"])
-        self.assertEqual(rows[0]["min_gap"], 14.61560)
+        self.assertEqual([r["id"] for r in rows], ["FP150", "FP080", "FP138"])
+        self.assertEqual(rows[0]["min_gap"], 18.06845)
         self.assertEqual(rows[0]["gap_view"], "tritan")
         self.assertEqual(pp.recommend(colorblind_safe=True, limit=1), rows[:1])
         for row in rows:

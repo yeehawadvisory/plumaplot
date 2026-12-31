@@ -1,5 +1,6 @@
 """Public lookup behavior and migration guarantees for every original spelling."""
 import json
+import pickle
 from pathlib import Path
 import unittest
 import warnings
@@ -57,6 +58,18 @@ class Discovery(unittest.TestCase):
                 self.assertTrue(codes.issubset({b["id"] for b in pp.search(label)}))
                 for code in codes:
                     self.assertIn(code, str(err.exception))
+
+    def test_ambiguous_name_survives_serialization(self):
+        for label in ("Colibrí colirrojo", "macaw"):
+            with self.subTest(label=label):
+                with self.assertRaises(pp.AmbiguousNameError) as caught:
+                    pp.palette(label)
+                original = caught.exception
+                restored = pickle.loads(pickle.dumps(original))
+                self.assertIsInstance(restored, pp.AmbiguousNameError)
+                self.assertEqual(restored.ids, original.ids)
+                self.assertEqual(restored.candidates, original.candidates)
+                self.assertEqual(str(restored), str(original))
 
     def test_no_old_key_silently_resolves_to_another_bird(self):
         prior = json.loads((Path(pp.__file__).parent / "names.json").read_bytes())

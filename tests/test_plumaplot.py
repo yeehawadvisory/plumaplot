@@ -75,6 +75,18 @@ class Catalog(unittest.TestCase):
 
 
 class Maps(unittest.TestCase):
+    def test_revised_palettes_after_rgb_rounding(self):
+        """The revised gradients can tie at 8 bits, but must keep lightness order."""
+        import numpy as np
+        from matplotlib.colors import to_hex
+
+        for code in ("FP066", "FP080", "FP138", "FP150"):
+            for factory in (pp.cmap, pp.balanced):
+                with self.subTest(bird=code, gradient=factory.__name__):
+                    cmap = factory(code)
+                    values = [lightness(to_hex(rgb)) for rgb in cmap(np.arange(cmap.N))]
+                    self.assertTrue(all(x <= y for x, y in zip(values, values[1:])))
+
     def test_all_renderings(self):
         import numpy as np
         from matplotlib.colors import to_hex, LinearSegmentedColormap

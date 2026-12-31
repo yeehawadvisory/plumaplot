@@ -20,11 +20,11 @@
 <circle cx="954" cy="1" r="13" fill="#202027" stroke="#455960" stroke-width="1"/></g>
 <g transform="translate(0 146)"><text x="22" y="7" fill="#436269" font-family="monospace" font-size="17">FP138</text><text x="96" y="-1" fill="#122e33" font-size="18" font-weight="600">Andean Avocet</text><text x="96" y="18" font-size="15" font-style="italic" fill="#455960">Recurvirostra andina</text>
 <rect x="491" y="-14" width="60" height="31" fill="#050505"/>
-<rect x="551" y="-14" width="60" height="31" fill="#292521"/>
-<rect x="611" y="-14" width="60" height="31" fill="#4F4D49"/>
-<rect x="671" y="-14" width="60" height="31" fill="#7C827F"/>
-<rect x="731" y="-14" width="60" height="31" fill="#A2AAA8"/>
-<rect x="791" y="-14" width="60" height="31" fill="#D5D2C8"/>
+<rect x="551" y="-14" width="60" height="31" fill="#2F2B27"/>
+<rect x="611" y="-14" width="60" height="31" fill="#51504C"/>
+<rect x="671" y="-14" width="60" height="31" fill="#727673"/>
+<rect x="731" y="-14" width="60" height="31" fill="#979F9D"/>
+<rect x="791" y="-14" width="60" height="31" fill="#C8C8C0"/>
 <rect x="851" y="-14" width="60" height="31" fill="#F7F9F9"/>
 <circle cx="954" cy="1" r="13" fill="#A63C32" stroke="#455960" stroke-width="1"/></g>
 <g transform="translate(0 198)"><text x="22" y="7" fill="#436269" font-family="monospace" font-size="17">FP139</text><text x="96" y="-1" fill="#122e33" font-size="18" font-weight="600">Plumbeous Rail</text><text x="96" y="18" font-size="15" font-style="italic" fill="#455960">Pardirallus sanguinolentus</text>
@@ -128,11 +128,11 @@
 <circle cx="954" cy="1" r="13" fill="#D63739" stroke="#455960" stroke-width="1"/></g>
 <g transform="translate(0 770)"><text x="22" y="7" fill="#436269" font-family="monospace" font-size="17">FP150</text><text x="96" y="-1" fill="#122e33" font-size="18" font-weight="600">Hooded Grebe</text><text x="96" y="18" font-size="15" font-style="italic" fill="#455960">Podiceps gallardoi</text>
 <rect x="491" y="-14" width="60" height="31" fill="#0C0606"/>
-<rect x="551" y="-14" width="60" height="31" fill="#263445"/>
-<rect x="611" y="-14" width="60" height="31" fill="#534D64"/>
-<rect x="671" y="-14" width="60" height="31" fill="#8F6E63"/>
-<rect x="731" y="-14" width="60" height="31" fill="#C3914C"/>
-<rect x="791" y="-14" width="60" height="31" fill="#DDB95E"/>
+<rect x="551" y="-14" width="60" height="31" fill="#102847"/>
+<rect x="611" y="-14" width="60" height="31" fill="#5B5076"/>
+<rect x="671" y="-14" width="60" height="31" fill="#8D6E6B"/>
+<rect x="731" y="-14" width="60" height="31" fill="#D88648"/>
+<rect x="791" y="-14" width="60" height="31" fill="#EECF70"/>
 <rect x="851" y="-14" width="60" height="31" fill="#FFFFF1"/>
 <circle cx="954" cy="1" r="13" fill="#BC3228" stroke="#455960" stroke-width="1"/></g>
 </svg>

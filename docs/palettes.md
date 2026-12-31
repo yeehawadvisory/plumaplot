@@ -1,8 +1,16 @@
 # Birds of the Americas
 
-Choose a palette with an FP identifier, scientific name or common name. The swatches run from low to high. The separate accent is intended for highlights. The key column shows the full Python key in 0.6.0. For regional names use `pp.names("FP076")`.
+Use the FP ID, scientific name or common name to select a palette. The seven swatches run from low to high. A separate dot marks the accent color. Each table includes the full Python keys. For regional names, try `pp.names("FP076")`.
 
 [Back to PlumaPlot](../README.md) · [Name sources](../NOTICE.md)
+
+## Find a palette on the wheel
+
+[View the full wheel](wheel.png) · [Clockwise index](wheel.csv) · [Rebuild the wheel](wheel.py)
+
+Each spoke shows one palette, from dark at the center to light at the edge. The rim repeats the swatch with the highest chroma in OKLCH. Starting at twelve o’clock, the spokes follow the hue of that swatch clockwise. Each palette takes the same amount of space, so an angle on the wheel does not measure a color difference.
+
+Search this page for the ID printed at the tip of a spoke. Hooded Grebe is `FP150`, at position 32. The [index](wheel.csv) numbers spokes and bands from one. From the project root, run `python docs/wheel.py` to rebuild the image and index from [the color records](../plumaplot/colors.json).
 
 ## FP001 to FP015
 

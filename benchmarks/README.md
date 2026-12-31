@@ -1,6 +1,8 @@
 # How evenly do the colors change?
 
-A map can put plenty of distance between its colors and still imply the wrong order. In the seven-band Fiery-throated Hummingbird palette, the smallest gap was the largest of all 150 birds. Yet two transitions became darker as the values rose under one protan simulation. For an ordered heatmap, check both separation and lightness.
+**Hooded Grebe (FP150)** ranks first for seven-band heatmaps. Across six modeled views, its smallest gap between neighboring colors was 18.07 CAM02-UCS units. In every view, each band was lighter than the one before it.
+
+**Andean Avocet (FP138)** has the lowest worst-case step variation of all 150 birds at 2.35%. Its minimum gap is 15.00. Fiery-throated Hummingbird (FP061) has a slightly larger gap of 15.35, but two steps get darker in one protan simulation. That reversal excludes it from the ranking.
 
 ## Seven ordered bands
 
@@ -8,21 +10,23 @@ A map can put plenty of distance between its colors and still imply the wrong or
 
 | Palette | Original gap | Smallest gap over six views | Highest step CV | Smallest OKLab gap | Smallest L* step |
 |---|---:|---:|---:|---:|---:|
-| FP080 Green Hermit | 15.38 | 14.62 | 16.73% | 10.93 | 12.37 |
-| FP138 Andean Avocet | 12.80 | 12.40 | 19.58% | 11.68 | 13.35 |
+| FP150 Hooded Grebe | 23.05 | 18.07 | 9.68% | 11.86 | 11.16 |
+| FP080 Green Hermit | 17.27 | 16.24 | 10.37% | 12.54 | 13.92 |
+| FP138 Andean Avocet | 15.80 | 15.00 | 2.35% | 13.01 | 15.08 |
+| FP066 Scarlet Macaw | 16.32 | 10.82 | 44.80% | 8.96 | 3.51 |
 | FP061 Fiery-throated Hummingbird | 16.12 | 15.35 | 47.71% | 13.35 | −3.91 |
 | Viridis | 19.89 | 9.07 | 29.86% | 8.11 | 8.90 |
 | Inferno | 22.73 | 9.55 | 27.39% | 8.42 | 9.94 |
 | Cividis | 12.81 | 11.68 | 11.49% | 10.60 | 11.18 |
 | Equal L* gray | 14.59 | 14.59 | 8.39% | 14.37 | 16.67 |
 
-The median of the 150 birds was **10.03** for the smallest gap and **30.99%** for the highest CV. Eleven birds exceeded all three colored references on the smallest CAM02-UCS gap. **Green Hermit and Andean Avocet** retained a lead in both color spaces with no lightness drops across the additional checks.
+Across 150 birds, the median minimum gap was **10.05** and the median worst-case step CV was **30.99%**. Eleven birds exceeded all three colored references on the six-view minimum CAM02-UCS gap. Three also surpassed them in both color spaces and preserved lightness order across all the additional checks.
 
-The choice depends on what matters in the chart. In original sRGB, Viridis and Inferno both had wider minimum gaps than these two birds. Cividis had more even worst-case spacing. Seven equally spaced lightness steps from black to white came close to Green Hermit in CAM02-UCS and exceeded both birds in OKLab. These results cannot isolate the effect of hue from the effect of lightness range.
+The four revised palettes were tuned using these measurements. This comparison describes their performance on the same tests used to refine them. Hooded Grebe’s original-view lead over Inferno is 0.32 units at the default sample positions. Different sampling can change that ordering. The gray control exceeds all three strict qualifiers on minimum OKLab gap. Hue and lightness range both vary in this comparison.
 
 ### Choose a seven-band heatmap
 
-Starting in PlumaPlot 0.6.0, `pp.recommend()` returns up to five measured palettes with no lightness drops across the six primary views. It ranks the largest minimum CAM02-UCS gap first, breaking ties by lower worst-case step CV and then FP ID.
+By default, `pp.recommend()` returns up to five measured palettes with no lightness drops across the six primary views. It ranks the largest minimum CAM02-UCS gap first, breaking ties by lower worst-case step CV and then FP ID.
 
 ```python
 import plumaplot as pp
@@ -33,7 +37,7 @@ for row in choices:
 cmap = pp.cmap(choices[0]["key"], n=7)
 ```
 
-The optional `colorblind_safe=True` filter requires `lead_and_order=True` across the additional checks below. Only FP080 and FP138 qualify in this edition. Simulations cannot certify accessibility. These rankings apply only to seven-band heatmaps.
+The optional `colorblind_safe=True` filter requires `lead_and_order=True` across the additional checks below. The strict ranking is **FP150, FP080, FP138**. These are also the first three default results. The study script lists qualifying IDs in catalog order. Use `pp.recommend()` for ranked output. Simulations cannot certify accessibility. These rankings apply only to seven-band heatmaps.
 
 ## Continuous gradients
 
@@ -41,17 +45,17 @@ For each map we measured step variation across its full lookup table, then repea
 
 | Map | Original CAM02-UCS CV | Original OKLab CV | Highest CAM02-UCS CV | Highest CV at 33 positions |
 |---|---:|---:|---:|---:|
-| Standard PlumaPlot | 19.29% | 15.66% | 25.63% | 25.32% |
-| Experimental balanced PlumaPlot | 0.27% | 8.57% | 14.31% | 13.64% |
+| Standard PlumaPlot | 19.07% | 15.52% | 25.49% | 25.26% |
+| Experimental balanced PlumaPlot | 0.27% | 8.57% | 14.21% | 13.52% |
 | Viridis | 1.16% | 7.28% | 41.90% | 40.06% |
 | Inferno | 1.08% | 18.63% | 32.66% | 32.26% |
 | Cividis | 5.50% | 11.36% | 12.81% | 10.78% |
 
-The experimental `pp.balanced()` map optimizes CAM02-UCS spacing directly. OKLab shows a smaller gain. Rounding the original maps to 8-bit RGB introduced at least one lightness drop in 25 standard and 36 balanced bird maps. Check your final rendering at the size readers will see. The size of a numerical reversal matters as well as its count.
+The experimental `pp.balanced()` map optimizes CAM02-UCS spacing directly. OKLab shows a smaller gain. Rounding the original maps to 8-bit RGB introduced at least one lightness drop in 25 standard and 35 balanced bird maps. These counts give the number of maps with a reversal. They do not measure the size or visibility of each reversal.
 
 ## Reproduce the comparison
 
-Run from the repository root in a Python environment with NumPy and Matplotlib. The script imports the local PlumaPlot package and runs offline. The reference run used PlumaPlot 0.6.0rc2, Python 3.9.6, NumPy 2.0.2 and Matplotlib 3.9.4.
+Run from the repository root in a Python environment with NumPy and Matplotlib. The script imports the local PlumaPlot package and runs offline. The reference run used PlumaPlot 1.0.0, Python 3.13.18, NumPy 2.5.5 and Matplotlib 3.11.2.
 
 ```sh
 python -B benchmarks/study.py

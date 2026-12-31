@@ -2,6 +2,7 @@
 import subprocess
 import sys
 import unittest
+from io import BytesIO
 
 import plumaplot as pp
 
@@ -34,6 +35,15 @@ class Preview(unittest.TestCase):
         self.assertIn("Andean Motmot", labels[0])
         self.assertEqual([s for s in labels if s.startswith("#")],
                          [*pp.palette("FP076"), pp.accent("FP076")])
+
+    def test_notebook_png_without_pyplot_setup(self):
+        from matplotlib.image import imread
+
+        for count, fig in enumerate((pp.preview("FP066"), pp.compare("FP066", "FP076")), 1):
+            image = imread(BytesIO(fig._repr_png_()), format="png")
+            self.assertGreater(image.shape[1], image.shape[0])
+            self.assertGreater(image.std(), 0.02)
+            self.assertEqual(len(fig.axes), count)
 
     def test_rendered_colors_and_order(self):
         from matplotlib.backends.backend_agg import FigureCanvasAgg

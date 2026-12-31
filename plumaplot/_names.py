@@ -79,10 +79,16 @@ class AmbiguousNameError(KeyError):
 
     def __init__(self, query: str, choices: set[str]) -> None:
         ordered = sorted(choices, key=_KEYS.__getitem__)
+        self._query = query
+        self._choices = tuple(ordered)
         self.candidates = tuple(_KEYS[k] for k in ordered)
         self.ids = tuple(_DATA[k]["id"] for k in ordered)
         options = ", ".join(f"{key} ({code})" for key, code in zip(self.candidates, self.ids))
         super().__init__(f"Ambiguous name {query!r}. Choose one of {options}")
+
+    def __reduce__(self):
+        """Preserve the lookup arguments when returning errors from a worker."""
+        return type(self), (self._query, set(self._choices))
 
 
 def list_palettes() -> tuple[str, ...]:
