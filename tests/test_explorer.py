@@ -1,5 +1,6 @@
 """Keep the GitHub Pages wheel in sync with the Python package."""
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import unicodedata
@@ -23,6 +24,20 @@ class PaletteNames(unittest.TestCase):
 
 @unittest.skipUnless((DOCS / "index.html").is_file(), "The website is only in the Git checkout")
 class Explorer(unittest.TestCase):
+    def test_wheel_images_match_the_explorer_revision(self):
+        inputs = {"index.html", "explorer.js", "explorer.css", "feather.svg", "habitats.svg",
+                  "palettes.json", "export-wheel.cjs", "wheel.png", "wheel-dark.png"}
+        lines = (DOCS / "wheel.sha256").read_text(encoding="utf-8").splitlines()
+        recorded = {name: digest for digest, name in (line.split() for line in lines)}
+        self.assertEqual(set(recorded), inputs)
+        for name in sorted(inputs):
+            with self.subTest(file=name):
+                data = (DOCS / name).read_bytes()
+                if not name.endswith(".png"):
+                    data = data.replace(b"\r\n", b"\n")
+                self.assertEqual(sha256(data).hexdigest(), recorded[name],
+                                 "Rebuild the wheel images with node docs/export-wheel.cjs")
+
     def test_spokes_match_the_catalog(self):
         rows = json.loads((DOCS / "palettes.json").read_bytes())
         aliases = json.loads((Path(pp.__file__).parent / "names.json").read_bytes())

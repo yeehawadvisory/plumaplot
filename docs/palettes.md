@@ -2,15 +2,34 @@
 
 Use the FP ID, scientific name or common name to select a palette. The seven swatches run from low to high. A separate dot marks the accent color. Each table includes the full Python keys. Use `pp.names("FP076")` to list the names that select Barranquero andino. Capitalization and accents are optional. Use `pp.search("Flamenco")` to compare birds that share a name. Use `pp.catalog()` for the full list.
 
-[Back to PlumaPlot](../README.md) · [Name sources](../NOTICE.md)
+[Back to PlumaPlot](../README.md) · [Name sources and illustration credits](../NOTICE.md)
 
 ## Find a palette on the wheel
 
-[Interactive wheel](https://yeehawadvisory.github.io/plumaplot/) · [Full-size image](wheel.png) · [Clockwise index](wheel.csv) · [Rebuild the wheel](wheel.py)
+[Interactive wheel](https://yeehawadvisory.github.io/plumaplot/#FP076) · [Full size (light)](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel.png) · [Full size (dark)](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel-dark.png) · [Clockwise index](wheel.csv)
 
 Each spoke shows one palette, from dark at the center to light at the edge. The rim repeats the swatch with the highest chroma in OKLCH. Starting at twelve o’clock, the spokes follow the hue of that swatch clockwise. Each palette takes the same amount of space, so an angle on the wheel does not measure a color difference.
 
-Select a spoke in the [interactive wheel](https://yeehawadvisory.github.io/plumaplot/) to see the bird, seven colors and Python code. [Hooded Grebe](https://yeehawadvisory.github.io/plumaplot/#FP150) is `FP150`, at position 32. The [index](wheel.csv) numbers spokes and bands from one. From the project root, run `python docs/wheel.py` to rebuild the image and index from [the color records](../plumaplot/colors.json). In a checkout of the repository, run `python docs/explorer.py` to refresh the [interactive catalog](https://yeehawadvisory.github.io/plumaplot/palettes.json).
+Select a spoke or its ID to see the bird, seven colors and Python code. [Barranquero andino](https://yeehawadvisory.github.io/plumaplot/#FP076) is `FP076` at position 111. [Hooded Grebe](https://yeehawadvisory.github.io/plumaplot/#FP150) is `FP150` at position 32. The [index](wheel.csv) numbers spokes and bands from one.
+
+<details>
+<summary>Rebuild the wheel</summary>
+
+From the root of a [Git checkout](https://github.com/yeehawadvisory/plumaplot), rebuild the [index](wheel.py) and [interactive catalog](https://yeehawadvisory.github.io/plumaplot/palettes.json) from the [color records](../plumaplot/colors.json).
+
+```sh
+python docs/wheel.py
+python docs/explorer.py
+```
+
+The [image exporter](https://github.com/yeehawadvisory/plumaplot/blob/main/docs/export-wheel.cjs) uses the same page in light and dark mode. It needs Node.js, Chrome and an internet connection for the Pluma illustration.
+
+```sh
+npm install --no-save --package-lock=false playwright-core
+node docs/export-wheel.cjs
+```
+
+</details>
 
 ## FP001 to FP015
 

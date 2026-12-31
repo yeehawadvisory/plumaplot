@@ -49,7 +49,7 @@ h1 { font: normal clamp(28px, 3.8svh, 40px)/1.1 var(--book); letter-spacing: -.0
 .touch { display: none; }
 .wheel-wrap {
   position: relative;
-  width: min(100%, clamp(340px, 100svh - 465px, 600px));
+  width: min(100%, clamp(375px, 100svh - 426px, 650px));
   margin: 0 auto;
   aspect-ratio: 1;
 }
@@ -59,12 +59,19 @@ h1 { font: normal clamp(28px, 3.8svh, 40px)/1.1 var(--book); letter-spacing: -.0
   height: 100%;
   border-radius: 50%;
   cursor: crosshair;
-  touch-action: none;
+  touch-action: pinch-zoom;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 #wheel[data-pinned] { cursor: pointer; }
-#spokes, #marker { pointer-events: none; }
+#spokes, #marker, #labels { pointer-events: none; }
+#labels {
+  fill: var(--ink);
+  font: 12px Arial, Helvetica, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+#labels .current { fill: var(--teal); font-weight: bold; }
 #illustration {
   position: absolute;
   inset: calc(50% - var(--center-radius));
@@ -146,10 +153,13 @@ textarea { display: block; width: 100%; margin: 15px 0; min-height: 5em; font: 1
   .python pre { grid-row: 1; grid-column: 1; }
   .python .copy { grid-column: 2; font-size: 14px; }
 }
+@media (min-width: 781px) {
+  .chooser { margin-inline: -25px; }
+}
 @media (min-width: 781px) and (max-height: 835px) {
   header { padding: 8px 0; }
   main { margin-top: 10px; }
-  .wheel-wrap { width: min(100%, clamp(320px, 100svh - 434px, 430px)); }
+  .wheel-wrap { width: min(100%, clamp(350px, 100svh - 406px, 470px)); }
   .chip span { margin-bottom: 6px; }
   #guide { padding: 4px 10px; }
 }
@@ -170,7 +180,8 @@ textarea { display: block; width: 100%; margin: 15px 0; min-height: 5em; font: 1
   main { margin: 16px auto 8px; }
   h1 { font-size: 27px; }
   #help { margin: 5px 0 3px; font-size: 13px; text-wrap: balance; }
-  .wheel-wrap { width: min(100%, clamp(267px, 100svh - 455px, 550px)); }
+  .chooser { margin-inline: -10px; }
+  .wheel-wrap { width: min(100%, clamp(298px, 100svh - 427px, 595px)); }
   h2 { font-size: clamp(23px, 6.8vw, 30px); }
   .description p { font-size: 16px; text-wrap: balance; }
   #guide { padding: 6px 10px; }
@@ -182,6 +193,7 @@ textarea { display: block; width: 100%; margin: 15px 0; min-height: 5em; font: 1
 }
 @media (max-width: 380px) {
   body { padding: 0 12px; }
+  .chooser { margin-inline: -5px; }
   .install { font-size: 12px; gap: 3px; }
   h1 { font-size: 24px; }
   #help { font-size: 12px; }

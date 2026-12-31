@@ -4,11 +4,11 @@
 
 PlumaPlot gives you 150 Matplotlib palettes inspired by birds of the Americas. Pick a spoke to see the bird, copy its seven colors or get the Python code.
 
-**[Open the interactive wheel](https://yeehawadvisory.github.io/plumaplot/)** · [Install from GitHub](https://github.com/yeehawadvisory/plumaplot#try-a-palette) · [Scripts and agents](https://github.com/yeehawadvisory/plumaplot#scripts-and-agents)
+**[Open the interactive wheel](https://yeehawadvisory.github.io/plumaplot/#FP076)** · [Install from GitHub](https://github.com/yeehawadvisory/plumaplot#try-a-palette) · [Scripts and agents](https://github.com/yeehawadvisory/plumaplot#scripts-and-agents)
 
-[![Color wheel of 150 bird palettes. Each spoke runs from dark at the center to light at the edge. Select the image to open the interactive wheel.](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel.png)](https://yeehawadvisory.github.io/plumaplot/)
+[![Open the interactive wheel of 150 palettes. Barranquero andino (Andean Motmot, FP076) sits in the center. Each spoke has seven colors and its FP ID at the rim.](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel.png)](https://yeehawadvisory.github.io/plumaplot/#FP076)
 
-[Browse all 150 birds](https://github.com/yeehawadvisory/plumaplot/blob/main/docs/palettes.md) · [Full-size image](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel.png) · [Wheel index (CSV)](https://github.com/yeehawadvisory/plumaplot/blob/main/docs/wheel.csv)
+[Browse all 150 birds](https://github.com/yeehawadvisory/plumaplot/blob/main/docs/palettes.md) · [Full size (light)](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel.png) · [Full size (dark)](https://raw.githubusercontent.com/yeehawadvisory/plumaplot/main/docs/wheel-dark.png) · [Wheel index (CSV)](https://github.com/yeehawadvisory/plumaplot/blob/main/docs/wheel.csv)
 
 ## Try a palette
 
@@ -87,4 +87,4 @@ Which two of the [34 nesting areas in the survey](https://github.com/yeehawadvis
 
 Created by **Federico Rubiano** · Published by [Yeehaw Advisory LLC](https://yeehawadvisory.com/)
 
-[Pluma](https://github.com/yeehawadvisory/pluma) · [Code license](https://github.com/yeehawadvisory/plumaplot/blob/main/LICENSE) · [Palette credits and reuse](https://github.com/yeehawadvisory/plumaplot/blob/main/NOTICE.md) · [Data](https://github.com/yeehawadvisory/plumaplot/blob/main/examples/data/SOURCES.md) · [Release notes](https://github.com/yeehawadvisory/plumaplot/blob/main/CHANGELOG.md)
+[Pluma](https://github.com/yeehawadvisory/pluma) · [Code license](https://github.com/yeehawadvisory/plumaplot/blob/main/LICENSE) · [Palette and illustration credits](https://github.com/yeehawadvisory/plumaplot/blob/main/NOTICE.md) · [Data](https://github.com/yeehawadvisory/plumaplot/blob/main/examples/data/SOURCES.md) · [Release notes](https://github.com/yeehawadvisory/plumaplot/blob/main/CHANGELOG.md)

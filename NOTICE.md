@@ -11,6 +11,10 @@ Suggested credit for the palette collection
 
 > Colors from [PlumaPlot](https://github.com/yeehawadvisory/plumaplot) by Federico Rubiano, published by Yeehaw Advisory LLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+## Andean Motmot
+
+The [wheel](https://yeehawadvisory.github.io/plumaplot/#FP076) features the Barranquero andino (FP076) from [Pluma](https://github.com/yeehawadvisory/pluma). The illustration is an AI adaptation of photographs by [Avargasc1](https://commons.wikimedia.org/wiki/File:Barranquero_Andino.jpg) and [Juan Camilo Losada Arias](https://commons.wikimedia.org/wiki/File:Barranuero_Momotus_aequatorialis_2019-04-16.jpg). Both photographs and the illustration are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Names
 
 - Selected scientific and English labels, family names and native-range descriptions are adapted from AviList Core Team (2026), [AviList, The Global Avian Checklist, v2026](https://doi.org/10.2173/avilist.v2026), © 2026 AviList Core Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

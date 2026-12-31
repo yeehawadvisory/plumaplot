@@ -1,4 +1,4 @@
-"""Rebuild wheel.png and wheel.csv from this checkout with Python and Matplotlib."""
+"""Build the clockwise index shared by the interactive and printable color wheels."""
 
 import csv
 import json
@@ -6,8 +6,6 @@ from pathlib import Path
 import sys
 
 from matplotlib.colors import to_rgb
-from matplotlib.figure import Figure
-from matplotlib.patches import Wedge
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -27,89 +25,11 @@ def clockwise(data):
     return sorted(result)
 
 
-def draw(rows):
-    ink, paper = "#14273A", "#FBFAF6"
-    fig = Figure(figsize=(12, 12), facecolor=paper)
-    ax = fig.add_axes([0, 0, 1, 1], aspect="equal", xlim=(-1, 1), ylim=(-1, 1))
-    ax.set_axis_off()
-    step = 360 / len(rows)
-    for i, (_, key, _, swatch, colors) in enumerate(rows):
-        mid = 90 - (i + 0.5) * step
-        half = 0.478 * step
-        for band, color in enumerate(colors):
-            radius = 0.225 + (band + 1) * 0.087
-            ax.add_patch(
-                Wedge(
-                    (0, 0),
-                    radius,
-                    mid - half,
-                    mid + half,
-                    width=0.086,
-                    facecolor=color,
-                    edgecolor="none",
-                )
-            )
-        ax.add_patch(
-            Wedge(
-                (0, 0),
-                0.872,
-                mid - half,
-                mid + half,
-                width=0.025,
-                facecolor=colors[swatch],
-                edgecolor="none",
-            )
-        )
-        angle = np.deg2rad(mid)
-        rotation = mid + 180 if mid < -90 else mid
-        ax.text(
-            0.930 * np.cos(angle),
-            0.930 * np.sin(angle),
-            key,
-            rotation=rotation,
-            ha="center",
-            va="center",
-            family="DejaVu Sans",
-            fontsize=9.4,
-            color=ink,
-        )
-    ax.text(
-        0,
-        0.022,
-        "PlumaPlot",
-        ha="center",
-        va="center",
-        family="DejaVu Serif",
-        fontsize=23,
-        color=ink,
-    )
-    ax.text(
-        0,
-        -0.044,
-        f"{len(rows)}  P A L E T T E S",
-        ha="center",
-        va="center",
-        family="DejaVu Sans",
-        fontsize=9,
-        weight="bold",
-        color="#465F6A",
-    )
-    fig.savefig(
-        HERE / "wheel.png",
-        dpi=220,
-        metadata={
-            "Title": "PlumaPlot palettes in clockwise order by hue",
-            "Author": "Federico Rubiano",
-        },
-    )
-
-
 def main():
     data = json.loads(
         (HERE.parent / "plumaplot/colors.json").read_text(encoding="utf-8")
     )
     rows = clockwise(data)
-    draw(rows)
     with (HERE / "wheel.csv").open("w", newline="", encoding="utf-8") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(
