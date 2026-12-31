@@ -1,0 +1,123 @@
+name: Release PlumaPlot
+run-name: PlumaPlot ${{ inputs.version }} · ${{ inputs.destination }}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable version without the v prefix
+        required: true
+        type: string
+      destination:
+        description: Verify existing assets or request approval for a release
+        type: choice
+        required: true
+        default: verify
+        options: [verify, anaconda, pypi, registries, github]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plumaplot-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'yeehawadvisory/plumaplot' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/verify.yml
+    with:
+      version: ${{ inputs.version }}
+      from_release: ${{ inputs.destination != 'github' }}
+
+  anaconda:
+    needs: check
+    if: inputs.destination == 'anaconda' || inputs.destination == 'registries'
+    name: Approve Anaconda for ${{ inputs.version }}
+    environment: anaconda
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: distributions
+          path: dist
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39
+        with:
+          micromamba-version: 2.10.0-1
+          environment-name: publish
+          init-shell: none
+          condarc: |
+            channels: [conda-forge]
+            add_pip_as_python_dependency: false
+          create-args: python=3.13 anaconda-client=1.17.0
+      - name: Verify checksums and publish
+        env:
+          VERSION: ${{ inputs.version }}
+          CHECKSUM: ${{ needs.check.outputs.checksum }}
+          ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_ORG_TOKEN }}
+        run: micromamba run -n publish python -IB .github/scripts/publish.py anaconda
+
+  pypi:
+    needs: check
+    if: inputs.destination == 'pypi' || inputs.destination == 'registries'
+    name: Approve PyPI for ${{ inputs.version }}
+    environment: pypi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: distributions
+          path: dist
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39
+        with:
+          micromamba-version: 2.10.0-1
+          environment-name: publish
+          init-shell: none
+          condarc: |
+            channels: [conda-forge]
+            add_pip_as_python_dependency: false
+          create-args: python=3.13 twine=7.0.0
+      - name: Verify checksums and publish
+        env:
+          VERSION: ${{ inputs.version }}
+          CHECKSUM: ${{ needs.check.outputs.checksum }}
+        run: micromamba run -n publish python -IB .github/scripts/publish.py pypi
+
+  github:
+    needs: check
+    if: inputs.destination == 'github' && inputs.version != '0.6.0'
+    name: Approve GitHub for ${{ inputs.version }}
+    environment: github-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: distributions
+          path: dist
+      - name: Verify checksums and publish
+        env:
+          VERSION: ${{ inputs.version }}
+          CHECKSUM: ${{ needs.check.outputs.checksum }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -IB .github/scripts/publish.py github
